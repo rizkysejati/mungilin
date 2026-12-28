@@ -5,6 +5,7 @@
 - v2 (PR 3): daftar foto dipindah ke atas pratinjau
 - v2 (PR 4): pakai file asli tanpa EXIF bila hasil membengkak
 - v2 (PR 5): pilihan simpan atau hapus EXIF
+- v2 (PR 6): saran WebP untuk PNG yang terpaksa diperkecil
 
 ## Pertama kali saja
 1. Buat repo kosong `mungilin` di GitHub.

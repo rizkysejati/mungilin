@@ -81,13 +81,14 @@
       it.lebar = sumber.lebar; it.tinggi = sumber.tinggi;
       if (!it.mini) it.mini = miniatur(sumber);
 
-      var exif = atur.hapusExif || M.kompres.tipeHasil(it.file, atur.format) !== 'image/jpeg'
+      var format = it.format || atur.format;
+      var exif = atur.hapusExif || M.kompres.tipeHasil(it.file, format) !== 'image/jpeg'
         ? null : await M.metadata.ambilExif(it.file);
       // x1000 supaya lolos portal yang menghitung 1 KB = 1000 maupun 1024 byte
       var batas = atur.target * 1000 - (exif ? exif.length : 0);
       var h = await M.kompres.proses(it.file, sumber, {
         mode: atur.mode, kualitas: +atur.kualitas, batasByte: batas,
-        format: atur.format, ubah: atur.ubah, nilaiUbah: +atur.nilaiUbah, latar: atur.latar
+        format: format, ubah: atur.ubah, nilaiUbah: +atur.nilaiUbah, latar: atur.latar
       }, batal);
       if (!h || batal()) return;
       if (exif) h.blob = M.metadata.tempelExif(h.blob, exif);
@@ -200,6 +201,12 @@
     $('pakai-asli').hidden = !(ada && it.bersih && !it.hasil.asli);
     $('hemat').textContent = ada ? teksHemat(persen(it.file.size, it.hasil.blob.size)) : '';
 
+    // PNG terpaksa dikecilkan? Tawarkan WebP (mendukung transparan), hanya untuk foto ini.
+    var saran = ada && atur.mode === 'target' && it.hasil.tipe === 'image/png' &&
+      it.hasil.lebar < it.lebar && M.kompres.bisaWebP && !it.hasil.asli;
+    $('coba-webp').hidden = !(saran || it.format);
+    $('coba-webp').textContent = it.format ? 'Kembalikan format semula' : 'Coba WebP, dimensi lebih utuh';
+
     var c = [];
     if (it.status === 'gagal') c.push(it.pesan);
     else if (!ada) c.push('Sedang mengecilkan...');
@@ -210,6 +217,8 @@
       if (it.bersih) c.push('Hasilnya lebih besar dari asli. Pakai tombol di bawah supaya tidak membengkak.');
       else if (it.hasil.blob.size >= it.file.size) c.push('Foto aslinya sudah ringkas. Turunkan kualitas atau target.');
     }
+    if (saran) c.push('WebP biasanya bisa lebih besar dimensinya, tetapi sebagian portal tidak menerima WebP.');
+    if (ada && it.format) c.push('Foto ini disimpan sebagai WebP. Pastikan tujuan unggahmu menerimanya.');
     $('status').textContent = c.join(' ') || 'Selesai ✓';
     if (it.lebar) M.banding.ukuran(it.lebar, it.tinggi);
   }
@@ -316,7 +325,18 @@
   document.querySelectorAll('[data-kb]').forEach(function (b) { b.onclick = function () { ubahAtur('target', +b.dataset.kb); }; });
   $('target').oninput = function () { ubahAtur('target', +this.value); };
   $('kualitas').oninput = function () { ubahAtur('kualitas', +this.value); };
-  $('format').onchange = function () { ubahAtur('format', this.value); };
+  $('format').onchange = function () {
+    daftar.forEach(function (it) { delete it.format; });
+    ubahAtur('format', this.value);
+  };
+  $('coba-webp').onclick = function () {
+    var it = dipilih;
+    if (it.format) delete it.format; else it.format = 'image/webp';
+    lepasHasil(it);
+    it.bersih = null; it.status = 'antre'; it.pesan = '';
+    segarkan(it);
+    jalankanAntrean();
+  };
   $('ubah').onchange = function () {
     atur.nilaiUbah = this.value === 'sisi' ? 1920 : this.value === 'persen' ? 50 : '';
     ubahAtur('ubah', this.value);
@@ -325,6 +345,7 @@
   $('latar').oninput = function () { ubahAtur('latar', this.value); };
   $('hapus-exif').onchange = function () { ubahAtur('hapusExif', this.checked); };
   $('reset').onclick = function () {
+    daftar.forEach(function (it) { delete it.format; });
     atur = Object.assign({}, BAWAAN);
     M.simpanan.hapus(KUNCI);
     tampilkanAtur(); ulangSemua();
