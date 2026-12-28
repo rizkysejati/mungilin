@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Potong dan Putar Foto | Mungilin</title>
+  <meta name="description" content="Potong foto bebas atau rasio 1:1, 4:3, 16:9, putar dan balik. Gratis, di perangkatmu.">
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/ui/tema.js"></script>
+</head>
+<body>
+  <header class="atas">
+    <a class="merek" href="../index.html"><img src="../assets/logo.svg" alt="" width="36" height="36">Mungilin</a>
+    <nav aria-label="Menu utama">
+      <a href="../index.html">Kompres</a>
+      <a href="../index.html#alat">Alat</a>
+      <button type="button" class="tombol-tema" data-tema aria-label="Ganti mode terang atau gelap">◐</button>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <h1>Potong &amp; <span>putar</span></h1>
+      <p>Geser sudut kotak untuk memotong. <strong>Fotomu tidak diunggah ke server mana pun.</strong></p>
+    </section>
+    <section id="unggah" class="area-unggah" aria-label="Pilih foto">
+      <label class="tombol besar" for="input-file">Pilih foto</label>
+      <input id="input-file" class="sr-only" type="file" accept="image/*,.heic,.heif">
+      <p class="redup">atau seret ke sini, atau tekan Ctrl+V untuk menempel</p>
+    </section>
+    <section id="kerja" class="kerja" hidden>
+      <div class="panel atur">
+        <label for="rasio">Rasio potong</label>
+        <select id="rasio"><option value="0">Bebas</option><option value="1">1:1</option><option value="1.3333333">4:3</option><option value="1.7777778">16:9</option><option value="0.75">3:4</option><option value="0.5625">9:16</option></select>
+        <div class="alat-putar">
+          <button type="button" id="kiri">↺ 90°</button><button type="button" id="kanan">↻ 90°</button>
+          <button type="button" id="balik-x">⇋ Balik datar</button><button type="button" id="balik-y">⇅ Balik tegak</button>
+        </div>
+        <label for="sudut">Sudut bebas: <output id="nilai-sudut">0</output>°</label>
+        <input id="sudut" type="range" min="-45" max="45" step="0.5" value="0">
+        <button type="button" id="reset" class="tombol kedua">Reset</button>
+        <p class="catatan">Data EXIF/lokasi otomatis dibuang.</p>
+      </div>
+      <div class="panel hasil">
+        <div class="papan"><div id="bidang" class="bidang">
+          <canvas id="pratinjau"></canvas>
+          <div id="kotak" class="kotak-potong" tabindex="0" role="group" aria-label="Area potong. Geser dengan tombol panah.">
+            <i data-p="nw"></i><i data-p="ne"></i><i data-p="sw"></i><i data-p="se"></i>
+          </div>
+        </div></div>
+        <p id="dimensi" class="status" role="status"></p>
+        <div class="aksi">
+          <button type="button" id="unduh" class="tombol besar">Unduh hasil</button>
+          <label class="tombol kedua" for="input-file">Ganti foto</label>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>Mungilin. Fotomu tetap di perangkatmu. <a href="privasi.html">Privasi</a></footer>
+  <script src="../js/core/util.js"></script>
+  <script src="../js/ui/komponen.js"></script>
+  <script src="../js/core/unggah.js"></script>
+  <script src="../js/kompres/mesin.js"></script>
+  <script src="../js/crop/halaman.js"></script>
+</body>
+</html>

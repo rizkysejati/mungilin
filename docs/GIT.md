@@ -9,6 +9,7 @@
 - v3: halaman ubah ukuran
 - v3: halaman ubah format
 - v3: dukungan HEIC (iPhone)
+- v3: potong dan putar
 
 ## Pertama kali saja
 1. Buat repo kosong `mungilin` di GitHub.
