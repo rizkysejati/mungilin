@@ -4,7 +4,9 @@
   var BAWAAN = { mode: 'target', kualitas: 75, target: 200, format: 'asli', ubah: 'tidak', nilaiUbah: '', latar: '#ffffff' };
   var atur = M.simpanan.baca(KUNCI, BAWAAN);
   var $ = function (id) { return document.getElementById(id); };
-  var file = null, sumber = null, urlHasil = null, nomor = 0, jeda = null, antre = Promise.resolve();
+  var MAKS = 50;
+  var PARALEL = matchMedia('(pointer: coarse)').matches ? 1 : Math.max(1, Math.min(3, (navigator.hardwareConcurrency || 2) - 1));
+  var daftar = [], dipilih = null, nomor = 0, urutId = 0, jeda = null, antre = Promise.resolve(), urlAsli = null, rayakan = false;
 
   if (!M.kompres.bisaWebP) {
     $('format').querySelector('[value="image/webp"]').remove();
@@ -24,122 +26,272 @@
     $('nilai-ubah').hidden = atur.ubah === 'tidak';
     if (document.activeElement !== $('nilai-ubah')) $('nilai-ubah').value = atur.nilaiUbah;
     $('latar').value = atur.latar;
-    var tipe = file ? M.kompres.tipeHasil(file, atur.format) : null;
-    $('info-png').hidden = tipe !== 'image/png';
-    $('blok-latar').hidden = !(tipe === 'image/jpeg' && /png|webp|gif|svg|avif/.test(file.type));
+    var tipe = daftar.map(function (it) { return M.kompres.tipeHasil(it.file, atur.format); });
+    $('info-png').hidden = tipe.indexOf('image/png') < 0;
+    $('blok-latar').hidden = !daftar.some(function (it, i) { return tipe[i] === 'image/jpeg' && /png|webp|gif|svg|avif/.test(it.file.type); });
   }
 
   function ubahAtur(kunci, nilai) {
     atur[kunci] = nilai;
     M.simpanan.tulis(KUNCI, atur);
     tampilkanAtur();
-    jadwalkan();
+    ulangSemua();
   }
 
-  function kosongkanHasil() {
-    if (urlHasil) URL.revokeObjectURL(urlHasil);
-    urlHasil = null;
-    $('gambar-hasil').removeAttribute('src');
-    $('ukuran-hasil').textContent = '-';
-    $('dimensi-hasil').textContent = '';
-    $('hemat').textContent = '';
-    $('unduh').removeAttribute('href');
-    $('unduh').setAttribute('aria-disabled', 'true');
+  function lepasHasil(it) {
+    if (it.url) URL.revokeObjectURL(it.url);
+    it.url = it.hasil = null;
   }
 
-  function sibuk(ya) {
-    $('muter').hidden = !ya;
-    $('progres').hidden = !ya;
-  }
-
-  function jadwalkan(rayakan) {
-    if (!sumber) return;
-    var n = ++nomor;
+  function ulangSemua() {
+    if (!daftar.length) return;
+    nomor++;
     clearTimeout(jeda);
-    kosongkanHasil();
-    sibuk(true);
-    $('status').textContent = 'Sedang mengecilkan...';
-    jeda = setTimeout(function () {
-      antre = antre.then(function () { return jalankan(n, rayakan); });
-    }, 250);
+    daftar.forEach(function (it) { lepasHasil(it); it.status = 'antre'; it.pesan = ''; gambarItem(it); });
+    tampilkanPilihan();
+    ringkas();
+    jeda = setTimeout(jalankanAntrean, 250);
   }
 
-  async function jalankan(n, rayakan) {
-    var batal = function () { return n !== nomor; };
-    if (batal()) return;
-    try {
-      if (atur.mode === 'target' && !(atur.target >= 5)) {
-        sibuk(false);
-        $('status').textContent = 'Isi ukuran target minimal 5 KB.';
-        return;
+  function jalankanAntrean() {
+    antre = antre.then(async function () {
+      var n = nomor;
+      async function pekerja() {
+        var it;
+        while (n === nomor && (it = daftar.find(function (x) { return x.status === 'antre'; }))) await olah(it, n);
       }
-      var hasil = await M.kompres.proses(file, sumber, {
-        mode: atur.mode, kualitas: +atur.kualitas,
-        // x1000 supaya lolos portal yang menghitung 1 KB = 1000 maupun 1024 byte
-        batasByte: atur.target * 1000,
+      var p = [];
+      for (var i = 0; i < PARALEL; i++) p.push(pekerja());
+      await Promise.all(p);
+      if (n === nomor) selesaiSemua();
+    });
+  }
+
+  async function olah(it, n) {
+    var batal = function () { return n !== nomor || daftar.indexOf(it) < 0; };
+    var sumber = null;
+    it.status = 'proses'; segarkan(it);
+    try {
+      if (atur.mode === 'target' && !(atur.target >= 5)) throw new Error('isi');
+      try { sumber = await M.kompres.buka(it.file); } catch (e) { throw new Error('rusak'); }
+      it.lebar = sumber.lebar; it.tinggi = sumber.tinggi;
+      if (!it.mini) it.mini = miniatur(sumber);
+
+      // x1000 supaya lolos portal yang menghitung 1 KB = 1000 maupun 1024 byte
+      var h = await M.kompres.proses(it.file, sumber, {
+        mode: atur.mode, kualitas: +atur.kualitas, batasByte: atur.target * 1000,
         format: atur.format, ubah: atur.ubah, nilaiUbah: +atur.nilaiUbah, latar: atur.latar
       }, batal);
-      if (!hasil) return;
-      tampilkanHasil(hasil, rayakan);
+      if (!h || batal()) return;
+      pasangHasil(it, h);
     } catch (e) {
       if (batal()) return;
-      sibuk(false);
-      $('status').textContent = 'Belum berhasil.';
-      if (e.message === 'mustahil') M.dialog('Target terlalu kecil', 'Ukuran itu tidak bisa dicapai. Naikkan target, atau pilih format JPG.');
-      else M.dialog('Memori tidak cukup', 'Foto ini terlalu besar untuk perangkatmu. Coba “Ubah dimensi” atau tutup tab lain.');
+      it.status = 'gagal';
+      it.pesan = e.message === 'mustahil' ? 'Target terlalu kecil. Naikkan target atau pilih JPG.'
+        : e.message === 'isi' ? 'Isi ukuran target minimal 5 KB.'
+        : e.message === 'rusak' ? 'Foto tidak bisa dibuka (rusak atau tidak didukung).'
+        : 'Memori tidak cukup. Coba “Ubah dimensi” atau tutup tab lain.';
+    } finally {
+      if (sumber) { URL.revokeObjectURL(sumber.url); sumber.img.removeAttribute('src'); }
     }
+    if (!batal()) segarkan(it);
   }
 
-  function tampilkanHasil(h, rayakan) {
-    sibuk(false);
-    urlHasil = URL.createObjectURL(h.blob);
-    $('gambar-hasil').src = urlHasil;
-    $('ukuran-hasil').textContent = M.formatUkuran(h.blob.size);
-    $('dimensi-hasil').textContent = h.lebar + '×' + h.tinggi;
+  function pasangHasil(it, h) {
+    lepasHasil(it);
+    it.hasil = h;
+    it.url = URL.createObjectURL(h.blob);
+    it.status = 'selesai';
+  }
+
+  function miniatur(sumber) {
+    var s = 96 / Math.max(sumber.lebar, sumber.tinggi), c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(sumber.lebar * s));
+    c.height = Math.max(1, Math.round(sumber.tinggi * s));
+    c.getContext('2d').drawImage(sumber.img, 0, 0, c.width, c.height);
+    return c.toDataURL('image/png');
+  }
+
+  function persen(a, b) { return Math.min(99, Math.round((1 - b / a) * 100)); }
+  function teksHemat(p) { return p > 0 ? 'Hemat ' + p + '%' : p < 0 ? 'Lebih besar ' + (-p) + '%' : 'Ukuran tetap'; }
+  function namaUnduh(it) { return M.namaHasil(it.file.name, it.hasil.tipe); }
+
+  function gambarItem(it) {
+    var li = it.li;
+    li.className = it === dipilih ? 'dipilih' : '';
+    li.textContent = '';
+    var pilih = document.createElement('button');
+    pilih.type = 'button'; pilih.className = 'pilih';
+    var g = document.createElement(it.mini ? 'img' : 'i');
+    if (it.mini) { g.src = it.mini; g.alt = ''; } else g.className = 'kosong';
+    var t = document.createElement('span'), nama = document.createElement('b'), info = document.createElement('span');
+    t.className = 'teks-item';
+    nama.textContent = it.file.name || 'foto-tempel';
+    info.textContent = M.formatUkuran(it.file.size) + (it.status === 'selesai'
+      ? ' → ' + M.formatUkuran(it.hasil.blob.size) + ' · ' + teksHemat(persen(it.file.size, it.hasil.blob.size)) + ' ✓'
+      : it.status === 'gagal' ? ' · Gagal' : it.status === 'proses' ? ' · Diproses…' : ' · Antre');
+    t.append(nama, info);
+    pilih.append(g, t);
+    pilih.onclick = function () { pilihItem(it); $('nama-file').scrollIntoView({ block: 'nearest' }); };
+    li.append(pilih);
+    if (it.status === 'selesai') {
+      var a = document.createElement('a');
+      a.className = 'ikon'; a.href = it.url; a.download = namaUnduh(it); a.textContent = '↓';
+      a.setAttribute('aria-label', 'Unduh ' + nama.textContent);
+      li.append(a);
+    }
+    var x = document.createElement('button');
+    x.type = 'button'; x.className = 'ikon'; x.textContent = '×';
+    x.setAttribute('aria-label', 'Hapus ' + nama.textContent + ' dari daftar');
+    x.onclick = function () { hapusItem(it); };
+    li.append(x);
+  }
+
+  function segarkan(it) {
+    gambarItem(it);
+    if (it === dipilih) tampilkanPilihan();
+    ringkas();
+  }
+
+  function pilihItem(it) {
+    var lama = dipilih;
+    dipilih = it;
+    if (urlAsli) URL.revokeObjectURL(urlAsli);
+    urlAsli = URL.createObjectURL(it.file);
+    $('gambar-asli').src = urlAsli;
+    if (lama && lama !== it && daftar.indexOf(lama) >= 0) gambarItem(lama);
+    gambarItem(it);
+    tampilkanPilihan();
+  }
+
+  function tampilkanPilihan() {
+    var it = dipilih;
+    if (!it) return;
+    var ada = it.status === 'selesai';
+    $('nama-file').textContent = it.file.name || 'foto-tempel';
+    $('ukuran-asli').textContent = M.formatUkuran(it.file.size);
+    $('dimensi-asli').textContent = it.lebar ? it.lebar + '×' + it.tinggi : '';
+    $('ukuran-hasil').textContent = ada ? M.formatUkuran(it.hasil.blob.size) : '-';
+    $('dimensi-hasil').textContent = ada ? it.hasil.lebar + '×' + it.hasil.tinggi : '';
+    $('muter').hidden = it.status === 'selesai' || it.status === 'gagal';
     var a = $('unduh');
-    a.href = urlHasil;
-    a.download = M.namaHasil(file.name, h.tipe);
-    a.removeAttribute('aria-disabled');
+    if (ada) {
+      $('gambar-hasil').src = it.url;
+      a.href = it.url; a.download = namaUnduh(it); a.removeAttribute('aria-disabled');
+    } else {
+      $('gambar-hasil').removeAttribute('src');
+      a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true');
+    }
+    $('hemat').textContent = ada ? teksHemat(persen(it.file.size, it.hasil.blob.size)) : '';
 
-    var catatan = [];
-    if (h.dibatasi) catatan.push('Dimensi diperkecil agar muat di memori perangkat.');
-    if (atur.mode === 'target' && (h.lebar < sumber.lebar)) catatan.push('Dimensi ikut diperkecil demi mencapai target.');
-    if (atur.mode === 'target' && file.size <= atur.target * 1000) catatan.push('Foto aslinya sudah di bawah target, jadi file asli (masih berisi EXIF) juga lolos.');
-    else if (h.blob.size >= file.size) catatan.push('Foto aslinya sudah ringkas. Turunkan kualitas atau target, atau pakai file asli.');
-    $('status').textContent = catatan.join(' ') || 'Selesai ✓';
-    hitungNaik(Math.min(99, Math.round((1 - h.blob.size / file.size) * 100)), nomor);
-    if (rayakan && h.blob.size < file.size) M.konfeti(a);
+    var c = [];
+    if (it.status === 'gagal') c.push(it.pesan);
+    else if (!ada) c.push('Sedang mengecilkan...');
+    else {
+      if (it.hasil.dibatasi) c.push('Dimensi diperkecil agar muat di memori perangkat.');
+      if (atur.mode === 'target' && it.hasil.lebar < it.lebar) c.push('Dimensi ikut diperkecil demi mencapai target.');
+      if (atur.mode === 'target' && it.file.size <= atur.target * 1000) c.push('Foto aslinya sudah di bawah target, jadi file asli (masih berisi EXIF) juga lolos.');
+      else if (it.hasil.blob.size >= it.file.size) c.push('Foto aslinya sudah ringkas. Turunkan kualitas atau target.');
+    }
+    $('status').textContent = c.join(' ') || 'Selesai ✓';
   }
 
-  function hitungNaik(persen, n) {
-    var el = $('hemat');
-    function teks(p) { return p > 0 ? 'Hemat ' + p + '%' : p < 0 ? 'Lebih besar ' + (-p) + '%' : 'Ukuran tetap'; }
-    if (persen <= 0 || matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = teks(persen); return; }
-    var mulai = performance.now();
-    (function langkah(t) {
-      if (n !== nomor) return;
-      var k = Math.min(1, Math.max(0, (t - mulai) / 600));
-      el.textContent = teks(Math.max(1, Math.round(persen * k)));
-      if (k < 1) requestAnimationFrame(langkah);
-    })(mulai);
+  function ringkas() {
+    $('blok-daftar').hidden = daftar.length < 2;
+    var jadi = daftar.filter(function (x) { return x.status === 'selesai'; });
+    var gagal = daftar.filter(function (x) { return x.status === 'gagal'; }).length;
+    var awal = 0, akhir = 0;
+    jadi.forEach(function (x) { awal += x.file.size; akhir += x.hasil.blob.size; });
+    $('ringkasan').textContent = jadi.length + ' dari ' + daftar.length + ' file selesai' +
+      (gagal ? ', ' + gagal + ' gagal' : '') +
+      (jadi.length ? ' · ' + M.formatUkuran(awal) + ' → ' + M.formatUkuran(akhir) + ' · ' +
+        (akhir < awal ? 'hemat ' + M.formatUkuran(awal - akhir) + ' (' + persen(awal, akhir) + '%)' : 'belum ada penghematan') : '');
+    $('unduh-zip').disabled = !jadi.length || daftar.some(function (x) { return x.status === 'antre' || x.status === 'proses'; });
   }
 
-  async function saatFile(f) {
-    var baru;
-    try { baru = await M.kompres.buka(f); }
-    catch (e) { return M.dialog('Foto tidak bisa dibuka', 'File mungkin rusak, atau formatnya tidak didukung peramban ini.'); }
-    nomor++;
-    if (sumber) URL.revokeObjectURL(sumber.url);
-    file = f; sumber = baru;
+  function selesaiSemua() {
+    ringkas();
+    if (rayakan && daftar.some(function (x) { return x.status === 'selesai' && x.hasil.blob.size < x.file.size; })) {
+      M.konfeti(daftar.length > 1 ? $('unduh-zip') : $('unduh'));
+    }
+    rayakan = false;
+  }
+
+  function saatFile(files) {
+    var sisa = MAKS - daftar.length;
+    if (files.length > sisa) M.dialog('Terlalu banyak', 'Maksimal ' + MAKS + ' foto sekali proses. Sisanya dilewati.');
+    var baru = files.slice(0, Math.max(0, sisa)).map(function (f) {
+      var it = { id: ++urutId, file: f, status: 'antre', li: document.createElement('li') };
+      daftar.push(it);
+      $('daftar').appendChild(it.li);
+      gambarItem(it);
+      return it;
+    });
+    if (!baru.length) return;
     $('unggah').hidden = true;
     $('kerja').hidden = false;
-    $('nama-file').textContent = f.name || 'foto-tempel';
-    $('gambar-asli').src = baru.url;
-    $('ukuran-asli').textContent = M.formatUkuran(f.size);
-    $('dimensi-asli').textContent = baru.lebar + '×' + baru.tinggi;
+    rayakan = true;
     tampilkanAtur();
-    jadwalkan(true);
+    if (!dipilih) pilihItem(baru[0]);
+    ringkas();
+    jalankanAntrean();
     $('kerja').scrollIntoView({ block: 'start' });
+  }
+
+  function hapusItem(it) {
+    lepasHasil(it);
+    it.li.remove();
+    daftar.splice(daftar.indexOf(it), 1);
+    if (!daftar.length) return kosongkan();
+    if (dipilih === it) { dipilih = null; pilihItem(daftar[0]); }
+    tampilkanAtur();
+    ringkas();
+  }
+
+  function kosongkan() {
+    nomor++;
+    clearTimeout(jeda);
+    daftar.forEach(lepasHasil);
+    daftar = []; dipilih = null;
+    $('daftar').textContent = '';
+    if (urlAsli) URL.revokeObjectURL(urlAsli);
+    urlAsli = null;
+    $('gambar-asli').removeAttribute('src');
+    $('gambar-hasil').removeAttribute('src');
+    $('kerja').hidden = true;
+    $('unggah').hidden = false;
+  }
+
+  var muatZip = null;
+  async function unduhZip() {
+    var tombol = $('unduh-zip');
+    tombol.disabled = true; tombol.textContent = 'Menyusun ZIP...';
+    try {
+      muatZip = muatZip || new Promise(function (ok, gagal) {
+        var s = document.createElement('script');
+        s.src = 'js/vendor/jszip.min.js'; s.onload = ok;
+        s.onerror = function () { muatZip = null; s.remove(); gagal(new Error('muat')); };
+        document.head.appendChild(s);
+      });
+      await muatZip;
+      var zip = new window.JSZip(), dipakai = {};
+      daftar.filter(function (x) { return x.status === 'selesai'; }).forEach(function (it) {
+        var nama = namaUnduh(it), k = 2;
+        while (dipakai[nama.toLowerCase()]) nama = namaUnduh(it).replace(/(\.\w+)$/, '-' + (k++) + '$1');
+        dipakai[nama.toLowerCase()] = true;
+        zip.file(nama, it.hasil.blob);
+      });
+      // foto sudah terkompresi, cukup disimpan tanpa kompres ulang
+      var isi = await zip.generateAsync({ type: 'blob', compression: 'STORE' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(isi); a.download = 'mungilin-hasil.zip';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 60000);
+    } catch (e) {
+      M.dialog('ZIP gagal dibuat', 'Periksa koneksi atau unduh satu per satu dari daftar.');
+    }
+    tombol.textContent = 'Unduh semua (ZIP)';
+    ringkas();
   }
 
   document.querySelectorAll('[data-mode]').forEach(function (b) { b.onclick = function () { ubahAtur('mode', b.dataset.mode); }; });
@@ -156,9 +308,11 @@
   $('reset').onclick = function () {
     atur = Object.assign({}, BAWAAN);
     M.simpanan.hapus(KUNCI);
-    tampilkanAtur(); jadwalkan();
+    tampilkanAtur(); ulangSemua();
     M.toast('Pengaturan dikembalikan ke awal.');
   };
+  $('unduh-zip').onclick = unduhZip;
+  $('kosongkan').onclick = kosongkan;
 
   M.pasangUnggah({ area: $('unggah'), saatFile: saatFile });
   tampilkanAtur();

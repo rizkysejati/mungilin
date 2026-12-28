@@ -30,7 +30,8 @@
     <section id="unggah" class="area-unggah" aria-label="Pilih foto">
       <div class="ikon-unggah" aria-hidden="true"><img src="assets/logo.svg" alt="" width="72" height="72"></div>
       <label class="tombol besar" for="input-file">Pilih foto</label>
-      <input id="input-file" class="sr-only" type="file" accept="image/*">
+      <p class="redup kecil">Bisa banyak sekaligus, sampai 50 foto</p>
+      <input id="input-file" class="sr-only" type="file" accept="image/*" multiple>
       <label class="tombol kedua khusus-hp" for="input-kamera">Ambil dari kamera</label>
       <input id="input-kamera" class="sr-only" type="file" accept="image/*" capture="environment">
       <p class="redup">atau seret ke sini, atau tekan Ctrl+V untuk menempel</p>
@@ -106,7 +107,16 @@
         <p id="hemat" class="hemat"></p>
         <div class="aksi">
           <a id="unduh" class="tombol besar" aria-disabled="true">Unduh hasil</a>
-          <label class="tombol kedua" for="input-file">Ganti foto</label>
+        </div>
+
+        <div id="blok-daftar" hidden>
+          <p id="ringkasan" class="ringkasan" aria-live="polite"></p>
+          <div class="aksi"><button type="button" id="unduh-zip" class="tombol" disabled>Unduh semua (ZIP)</button></div>
+          <ul id="daftar" class="daftar"></ul>
+        </div>
+        <div class="aksi bawah">
+          <label class="tombol kedua" for="input-file">Tambah foto</label>
+          <button type="button" id="kosongkan" class="tombol kedua">Kosongkan</button>
         </div>
       </div>
     </section>
