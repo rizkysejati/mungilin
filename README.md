@@ -13,6 +13,7 @@ Website gratis untuk mengecilkan ukuran foto. Semua diproses di peramban; foto t
 ## Versi 2 (bertahap lewat PR)
 - Banyak foto sekaligus (maks. 50), ringkasan total, unduh ZIP
 - Pembanding geser sebelum/sesudah dengan zoom 2× dan 4×
+- "Pakai file asli, hapus EXIF saja" bila hasil malah membengkak (tanpa kompres ulang)
 
 ## Menjalankan lokal
 `python -m http.server 8000` lalu buka http://localhost:8000

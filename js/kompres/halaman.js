@@ -84,6 +84,7 @@
       }, batal);
       if (!h || batal()) return;
       pasangHasil(it, h);
+      it.bersih = await calonAsli(it, h);
     } catch (e) {
       if (batal()) return;
       it.status = 'gagal';
@@ -95,6 +96,17 @@
       if (sumber) { URL.revokeObjectURL(sumber.url); sumber.img.removeAttribute('src'); }
     }
     if (!batal()) segarkan(it);
+  }
+
+  // Hasil membengkak? Siapkan file asli yang hanya dibuang metadatanya.
+  async function calonAsli(it, h) {
+    if (h.blob.size < it.file.size || h.tipe !== it.file.type || atur.ubah !== 'tidak' || !M.metadata.bisaBersihkan(it.file.type)) return null;
+    try {
+      var b = await M.metadata.bersihkan(it.file);
+      if (b.size >= h.blob.size) return null;
+      if (atur.mode === 'target' && b.size > atur.target * 1000) return null;
+      return b;
+    } catch (e) { return null; }
   }
 
   function pasangHasil(it, h) {
@@ -176,15 +188,17 @@
       $('gambar-hasil').removeAttribute('src');
       a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true');
     }
+    $('pakai-asli').hidden = !(ada && it.bersih && !it.hasil.asli);
     $('hemat').textContent = ada ? teksHemat(persen(it.file.size, it.hasil.blob.size)) : '';
 
     var c = [];
     if (it.status === 'gagal') c.push(it.pesan);
     else if (!ada) c.push('Sedang mengecilkan...');
+    else if (it.hasil.asli) c.push('Memakai file asli tanpa kompres ulang, EXIF sudah dibuang.');
     else {
       if (it.hasil.dibatasi) c.push('Dimensi diperkecil agar muat di memori perangkat.');
       if (atur.mode === 'target' && it.hasil.lebar < it.lebar) c.push('Dimensi ikut diperkecil demi mencapai target.');
-      if (atur.mode === 'target' && it.file.size <= atur.target * 1000) c.push('Foto aslinya sudah di bawah target, jadi file asli (masih berisi EXIF) juga lolos.');
+      if (it.bersih) c.push('Hasilnya lebih besar dari asli. Pakai tombol di bawah supaya tidak membengkak.');
       else if (it.hasil.blob.size >= it.file.size) c.push('Foto aslinya sudah ringkas. Turunkan kualitas atau target.');
     }
     $('status').textContent = c.join(' ') || 'Selesai ✓';
@@ -305,6 +319,11 @@
     M.simpanan.hapus(KUNCI);
     tampilkanAtur(); ulangSemua();
     M.toast('Pengaturan dikembalikan ke awal.');
+  };
+  $('pakai-asli').onclick = function () {
+    var it = dipilih;
+    pasangHasil(it, { blob: it.bersih, tipe: it.file.type, lebar: it.lebar, tinggi: it.tinggi, asli: true });
+    segarkan(it);
   };
   $('unduh-zip').onclick = unduhZip;
   $('kosongkan').onclick = kosongkan;
