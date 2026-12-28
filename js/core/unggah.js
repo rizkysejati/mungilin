@@ -2,22 +2,22 @@
 M.pasangUnggah = function (opsi) {
   var area = opsi.area;
 
-  function terima(daftar) {
-    var file = Array.prototype.slice.call(daftar || []);
-    if (!file.length) return;
-    var f = file[0];
+  function alasanTolak(f) {
     var nama = (f.name || '').toLowerCase();
-    if (/\.(heic|heif)$/.test(nama) || /hei[cf]/.test(f.type)) {
-      return M.dialog('HEIC belum didukung', 'Foto HEIC (iPhone) akan didukung di versi berikutnya. Sementara, ubah dulu ke JPG, atau di iPhone pilih Pengaturan > Kamera > Format > Paling Kompatibel.');
-    }
-    if (!/^image\//.test(f.type) && !/\.(jpe?g|png|webp|gif|bmp|avif|svg)$/.test(nama)) {
-      return M.dialog('Format tidak didukung', 'Pilih file gambar, misalnya JPG, PNG, atau WebP.');
-    }
-    if (f.size > 60 * 1048576) {
-      return M.dialog('File terlalu besar', 'Batas saat ini 60 MB per foto supaya peramban tidak kehabisan memori.');
-    }
-    if (file.length > 1) M.toast('Untuk sekarang satu foto dulu. Banyak sekaligus hadir di versi 2.');
-    opsi.saatFile(f);
+    if (/\.(heic|heif)$/.test(nama) || /hei[cf]/.test(f.type)) return 'HEIC belum didukung (hadir di versi 3)';
+    if (!/^image\//.test(f.type) && !/\.(jpe?g|png|webp|gif|bmp|avif|svg)$/.test(nama)) return 'bukan format gambar yang didukung';
+    if (f.size > 60 * 1048576) return 'lebih dari 60 MB';
+    return null;
+  }
+
+  function terima(daftar) {
+    var lolos = [], tolak = [];
+    Array.prototype.forEach.call(daftar || [], function (f) {
+      var a = alasanTolak(f);
+      if (a) tolak.push((f.name || 'file') + ': ' + a); else lolos.push(f);
+    });
+    if (tolak.length) M.dialog('Sebagian file dilewati', tolak.slice(0, 5).join('; ') + (tolak.length > 5 ? '; dan ' + (tolak.length - 5) + ' lainnya' : ''));
+    if (lolos.length) opsi.saatFile(lolos);
   }
 
   document.querySelectorAll('input[type=file]').forEach(function (input) {

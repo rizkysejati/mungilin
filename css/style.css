@@ -68,6 +68,18 @@ figcaption strong{font-size:1.15rem}
 .progres{height:8px;border-radius:9px;background:var(--garis);overflow:hidden;margin-top:12px}
 .progres i{display:block;width:40%;height:100%;background:var(--aksen);border-radius:9px;animation:jalan 1.1s ease-in-out infinite}
 @keyframes jalan{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+.ringkasan{margin:20px 0 10px;padding:12px;border-radius:16px;background:var(--c1);color:var(--di-pastel);text-align:center;font-weight:700}
+.daftar{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.daftar li{display:flex;align-items:center;gap:8px;border:2px solid var(--garis);border-radius:16px;padding:6px;animation:muncul .3s ease both}
+.daftar li.dipilih{border-color:var(--aksen)}
+.daftar .pilih{flex:1;min-width:0;display:flex;align-items:center;gap:10px;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:0}
+.daftar img,.daftar .kosong{width:48px;height:48px;border-radius:10px;object-fit:cover;background:var(--garis);flex:none}
+.daftar span span{display:block;font-size:.82rem;color:var(--redup)}
+.daftar b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.daftar .teks-item{min-width:0}
+.daftar .ikon{flex:none;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--garis);background:var(--latar);color:var(--teks);text-decoration:none;font:inherit;cursor:pointer}
+.aksi.bawah{margin-top:16px}
+button.tombol:disabled{opacity:.45;cursor:default}
 .status{min-height:1.5em;text-align:center;margin:10px 0 0;color:var(--redup)}
 .hemat{text-align:center;font-size:1.6rem;font-weight:800;margin:4px 0 12px;min-height:1.5em}
 .aksi{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}

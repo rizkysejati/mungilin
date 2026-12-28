@@ -8,3 +8,4 @@
 | Batas ukuran file (60 MB) | `js/core/unggah.js` |
 | Cara mencari target ukuran | `js/kompres/mesin.js`, fungsi `cariTarget` |
 | Logo | `assets/logo.svg` |
+| Jumlah foto maksimal / diproses bersamaan | `js/kompres/halaman.js`, `MAKS` dan `PARALEL` |

@@ -10,11 +10,14 @@ Website gratis untuk mengecilkan ukuran foto. Semua diproses di peramban; foto t
 - EXIF/lokasi terbuang otomatis
 - Mode terang/gelap, halaman Privasi
 
+## Versi 2 (bertahap lewat PR)
+- Banyak foto sekaligus (maks. 50), ringkasan total, unduh ZIP
+
 ## Menjalankan lokal
 `python -m http.server 8000` lalu buka http://localhost:8000
 
 ## Pustaka
-UPNG.js dan pako (lisensi MIT), disalin di `js/vendor/`, hanya dimuat saat kompres PNG.
+UPNG.js dan pako (kompres PNG) serta JSZip (ZIP), lisensi MIT, disalin di `js/vendor/`, dimuat hanya saat dibutuhkan.
 
 ## Rencana
 v2 batch, ZIP, pembanding geser. v3 ubah ukuran, format (HEIC), potong/putar. v4 PDF, watermark. v5 pas foto, EXIF, palet, favicon. v6 PWA dan SEO. v7 performa.
