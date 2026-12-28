@@ -296,7 +296,7 @@
     try {
       muatZip = muatZip || new Promise(function (ok, gagal) {
         var s = document.createElement('script');
-        s.src = 'js/vendor/jszip.min.js'; s.onload = ok;
+        s.src = M.akar + 'js/vendor/jszip.min.js'; s.onload = ok;
         s.onerror = function () { muatZip = null; s.remove(); gagal(new Error('muat')); };
         document.head.appendChild(s);
       });

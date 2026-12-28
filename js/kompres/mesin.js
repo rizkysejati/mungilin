@@ -48,13 +48,13 @@
   // Dipakai bila Worker tidak tersedia (misalnya dibuka langsung dari file).
   function pngTanpaPekerja(buffer, w, h, warna) {
     var siap = window.UPNG ? Promise.resolve()
-      : muatSkrip('js/vendor/pako.min.js').then(function () { return muatSkrip('js/vendor/upng.js'); });
+      : muatSkrip(M.akar + 'js/vendor/pako.min.js').then(function () { return muatSkrip(M.akar + 'js/vendor/upng.js'); });
     return siap.then(function () { return window.UPNG.encode([buffer], w, h, warna); });
   }
   function pngDiPekerja(buffer, w, h, warna) {
     if (location.protocol === 'file:' || !window.Worker) return pngTanpaPekerja(buffer, w, h, warna);
     if (!pekerja) {
-      pekerja = new Worker('js/kompres/png-worker.js');
+      pekerja = new Worker(M.akar + 'js/kompres/png-worker.js');
       pekerja.onmessage = function (e) {
         var t = tunggu[e.data.id]; delete tunggu[e.data.id];
         if (!t) return;

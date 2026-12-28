@@ -103,3 +103,12 @@ dialog::backdrop{background:#0008}
 dialog h2{margin-top:0}
 .konfeti{position:fixed;width:9px;height:9px;border-radius:3px;pointer-events:none;z-index:20}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.progres i{width:100%}}
+.daftar-alat{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.daftar-alat li{display:flex;align-items:center;gap:10px;padding:8px;border:1px solid var(--garis);border-radius:16px;animation:muncul .3s ease both}
+.daftar-alat img,.daftar-alat .kosong{width:64px;height:64px;border-radius:10px;object-fit:contain;background:var(--garis);flex:none}
+.daftar-alat div{flex:1;min-width:0}
+.daftar-alat b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.daftar-alat span{font-size:.85rem;color:var(--redup)}
+.daftar-alat .tombol{min-height:40px;padding:6px 14px}
+.daftar-alat .ikon{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--garis);background:var(--latar);color:var(--teks);cursor:pointer;font:inherit}
+.hero h1{font-size:clamp(1.8rem,6vw,3rem)}

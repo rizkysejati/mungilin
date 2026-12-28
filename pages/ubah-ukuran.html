@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ubah Ukuran Foto | Mungilin</title>
+  <meta name="description" content="Ubah ukuran foto dalam piksel, persen, atau preset pas foto dan Instagram. Gratis, di perangkatmu.">
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/ui/tema.js"></script>
+</head>
+<body>
+  <header class="atas">
+    <a class="merek" href="../index.html"><img src="../assets/logo.svg" alt="" width="36" height="36">Mungilin</a>
+    <nav aria-label="Menu utama">
+      <a href="../index.html">Kompres</a>
+      <a href="../index.html#alat">Alat</a>
+      <button type="button" class="tombol-tema" data-tema aria-label="Ganti mode terang atau gelap">◐</button>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <h1>Ubah <span>ukuran</span> foto</h1>
+      <p>Atur piksel, persen, atau pakai preset. <strong>Fotomu tidak diunggah ke server mana pun.</strong></p>
+    </section>
+    <section id="unggah" class="area-unggah" aria-label="Pilih foto">
+      <label class="tombol besar" for="input-file">Pilih foto</label>
+      <input id="input-file" class="sr-only" type="file" accept="image/*,.heic,.heif" multiple>
+      <p class="redup">atau seret ke sini, atau tekan Ctrl+V untuk menempel</p>
+    </section>
+    <section id="kerja" class="kerja" hidden>
+      <div class="panel atur">
+        <label for="cara">Cara ubah ukuran</label>
+        <select id="cara"><option value="preset">Preset</option><option value="piksel">Piksel</option><option value="persen">Persen</option></select>
+        <div id="blok-preset"><label for="preset">Preset</label><select id="preset"></select></div>
+        <div id="blok-piksel" hidden>
+          <label for="lebar">Lebar (px)</label><input id="lebar" type="number" min="1" max="20000" inputmode="numeric" value="1080">
+          <label for="tinggi">Tinggi (px)</label><input id="tinggi" type="number" min="1" max="20000" inputmode="numeric" placeholder="otomatis">
+          <label class="centang"><input id="kunci" type="checkbox" checked> Kunci rasio foto</label>
+        </div>
+        <div id="blok-persen" hidden><label for="persen">Persentase (%)</label><input id="persen" type="number" min="1" max="400" value="50"></div>
+        <div id="blok-paskan">
+          <label for="paskan">Kalau rasio berbeda</label>
+          <select id="paskan"><option value="potong">Potong bagian tepi (penuh)</option><option value="muat">Muat utuh, beri latar putih</option><option value="dalam">Muat utuh, tanpa latar</option></select>
+        </div>
+        <p class="catatan">Data EXIF/lokasi otomatis dibuang.</p>
+      </div>
+      <div class="panel hasil">
+        <p id="ringkasan" class="ringkasan" aria-live="polite"></p>
+        <div class="aksi"><button type="button" id="unduh-zip" class="tombol" hidden>Unduh semua (ZIP)</button></div>
+        <ul id="daftar" class="daftar-alat"></ul>
+        <div class="aksi bawah">
+          <label class="tombol kedua" for="input-file">Tambah foto</label>
+          <button type="button" id="kosongkan" class="tombol kedua">Kosongkan</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>Mungilin. Fotomu tetap di perangkatmu. <a href="privasi.html">Privasi</a></footer>
+  <script src="../js/core/util.js"></script>
+  <script src="../js/ui/komponen.js"></script>
+  <script src="../js/core/unggah.js"></script>
+  <script src="../js/core/alat.js"></script>
+  <script src="../js/kompres/mesin.js"></script>
+  <script src="../js/resize/halaman.js"></script>
+</body>
+</html>

@@ -17,6 +17,9 @@ Website gratis untuk mengecilkan ukuran foto. Semua diproses di peramban; foto t
 - Pilihan mempertahankan EXIF (JPG ke JPG)
 - Saran WebP per foto bila PNG terpaksa diperkecil dimensinya
 
+## Versi 3
+- Halaman Ubah ukuran: piksel, persen, preset pas foto dan media sosial
+
 ## Menjalankan lokal
 `python -m http.server 8000` lalu buka http://localhost:8000
 
