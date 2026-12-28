@@ -8,6 +8,7 @@
 - v2 (PR 6): saran WebP untuk PNG yang terpaksa diperkecil
 - v3: halaman ubah ukuran
 - v3: halaman ubah format
+- v3: dukungan HEIC (iPhone)
 
 ## Pertama kali saja
 1. Buat repo kosong `mungilin` di GitHub.

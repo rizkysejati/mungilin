@@ -79,6 +79,8 @@
       if (atur.mode === 'target' && !(atur.target >= 5)) throw new Error('isi');
       try { sumber = await M.kompres.buka(it.file); } catch (e) { throw new Error('rusak'); }
       it.lebar = sumber.lebar; it.tinggi = sumber.tinggi;
+      // HEIC tidak bisa ditampilkan peramban, pakai versi JPG untuk pembanding
+      if (sumber.tampil && !it.tampil) { it.tampil = sumber.tampil; if (it === dipilih) pilihItem(it); }
       if (!it.mini) it.mini = miniatur(sumber);
 
       var format = it.format || atur.format;
@@ -172,7 +174,7 @@
     var lama = dipilih;
     dipilih = it;
     if (urlAsli) URL.revokeObjectURL(urlAsli);
-    urlAsli = URL.createObjectURL(it.file);
+    urlAsli = URL.createObjectURL(it.tampil || it.file);
     $('gambar-asli').src = urlAsli;
     if (lama && lama !== it && daftar.indexOf(lama) >= 0) gambarItem(lama);
     gambarItem(it);
