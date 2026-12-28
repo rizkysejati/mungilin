@@ -2,6 +2,7 @@
 - v1: kerangka, tema pastel, kompres satu foto (target ukuran dan kualitas), halaman privasi
 - v2 (PR 1): banyak foto sekaligus, ringkasan, unduh ZIP
 - v2 (PR 2): pembanding geser sebelum/sesudah dengan zoom
+- v2 (PR 3): daftar foto dipindah ke atas pratinjau
 
 ## Pertama kali saja
 1. Buat repo kosong `mungilin` di GitHub.

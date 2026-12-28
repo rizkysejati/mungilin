@@ -127,19 +127,13 @@
     var t = document.createElement('span'), nama = document.createElement('b'), info = document.createElement('span');
     t.className = 'teks-item';
     nama.textContent = it.file.name || 'foto-tempel';
-    info.textContent = M.formatUkuran(it.file.size) + (it.status === 'selesai'
-      ? ' → ' + M.formatUkuran(it.hasil.blob.size) + ' · ' + teksHemat(persen(it.file.size, it.hasil.blob.size)) + ' ✓'
-      : it.status === 'gagal' ? ' · Gagal' : it.status === 'proses' ? ' · Diproses…' : ' · Antre');
+    info.textContent = it.status === 'selesai' ? M.formatUkuran(it.hasil.blob.size) + ' ✓'
+      : it.status === 'gagal' ? 'Gagal' : it.status === 'proses' ? 'Diproses…' : 'Antre';
+    pilih.title = nama.textContent;
     t.append(nama, info);
     pilih.append(g, t);
-    pilih.onclick = function () { pilihItem(it); $('nama-file').scrollIntoView({ block: 'nearest' }); };
+    pilih.onclick = function () { pilihItem(it); };
     li.append(pilih);
-    if (it.status === 'selesai') {
-      var a = document.createElement('a');
-      a.className = 'ikon'; a.href = it.url; a.download = namaUnduh(it); a.textContent = '↓';
-      a.setAttribute('aria-label', 'Unduh ' + nama.textContent);
-      li.append(a);
-    }
     var x = document.createElement('button');
     x.type = 'button'; x.className = 'ikon'; x.textContent = '×';
     x.setAttribute('aria-label', 'Hapus ' + nama.textContent + ' dari daftar');
