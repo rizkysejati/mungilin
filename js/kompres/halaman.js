@@ -194,6 +194,7 @@
       else if (it.hasil.blob.size >= it.file.size) c.push('Foto aslinya sudah ringkas. Turunkan kualitas atau target.');
     }
     $('status').textContent = c.join(' ') || 'Selesai ✓';
+    if (it.lebar) M.banding.ukuran(it.lebar, it.tinggi);
   }
 
   function ringkas() {

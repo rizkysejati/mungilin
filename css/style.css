@@ -56,15 +56,18 @@ input[type=color]{width:100%;height:44px;border:0;background:none}
 .preset button[aria-pressed="true"]{background:var(--c3);border-color:var(--aksen);font-weight:800}
 .catatan{font-size:.85rem;background:color-mix(in srgb,var(--c2) 30%,transparent);border-radius:14px;padding:10px 12px}
 .nama-file{margin:0 0 10px;font-weight:700;overflow-wrap:anywhere}
-.banding{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-figure{margin:0;min-width:0;text-align:center;font-size:.9rem}
-.bingkai{position:relative;height:clamp(150px,36vw,320px);border-radius:16px;overflow:hidden;background:repeating-conic-gradient(#8883 0 25%,transparent 0 50%) 0/18px 18px}
-.bingkai img{width:100%;height:100%;object-fit:contain;display:block}
-.bingkai img:not([src]){visibility:hidden}
-figcaption{margin-top:6px}
-figcaption strong{font-size:1.15rem}
-.muter{position:absolute;inset:0;margin:auto;width:40px;height:40px;border-radius:50%;border:5px solid var(--c3);border-top-color:var(--aksen);animation:putar .8s linear infinite}
-@keyframes putar{to{transform:rotate(1turn)}}
+.kotak-banding{height:clamp(220px,50vw,400px);overflow:auto;display:grid;place-items:safe center;border-radius:16px;background:repeating-conic-gradient(#8883 0 25%,transparent 0 50%) 0/18px 18px;cursor:ew-resize;touch-action:pan-y}
+.kotak-banding.diperbesar{cursor:grab;touch-action:auto}
+.isi-banding{position:relative}
+.isi-banding img{position:absolute;inset:0;width:100%;height:100%;user-select:none}
+.isi-banding img:not([src]){visibility:hidden}
+.garis{position:absolute;top:0;bottom:0;width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 0 1px var(--aksen)}
+.zoom{display:flex;justify-content:center;gap:6px}
+.zoom button{min-width:52px;min-height:40px;border-radius:99px;border:1px solid var(--garis);background:var(--latar);color:var(--teks);font:inherit;cursor:pointer}
+.zoom button[aria-pressed="true"]{background:var(--c3);color:var(--di-pastel);font-weight:800}
+.keterangan{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center;font-size:.9rem}
+.keterangan p{margin:10px 0 0}
+.keterangan strong{font-size:1.15rem}
 .progres{height:8px;border-radius:9px;background:var(--garis);overflow:hidden;margin-top:12px}
 .progres i{display:block;width:40%;height:100%;background:var(--aksen);border-radius:9px;animation:jalan 1.1s ease-in-out infinite}
 @keyframes jalan{from{transform:translateX(-100%)}to{transform:translateX(250%)}}

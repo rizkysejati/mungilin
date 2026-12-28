@@ -1,6 +1,7 @@
 # Riwayat versi
 - v1: kerangka, tema pastel, kompres satu foto (target ukuran dan kualitas), halaman privasi
 - v2 (PR 1): banyak foto sekaligus, ringkasan, unduh ZIP
+- v2 (PR 2): pembanding geser sebelum/sesudah dengan zoom
 
 ## Pertama kali saja
 1. Buat repo kosong `mungilin` di GitHub.
