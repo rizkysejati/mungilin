@@ -91,6 +91,12 @@
       </div>
 
       <div class="panel hasil">
+        <div id="blok-daftar" hidden>
+          <p id="ringkasan" class="ringkasan" aria-live="polite"></p>
+          <ul id="daftar" class="daftar" aria-label="Daftar foto, klik untuk melihat"></ul>
+          <div class="aksi"><button type="button" id="unduh-zip" class="tombol" disabled>Unduh semua (ZIP)</button></div>
+        </div>
+
         <p id="nama-file" class="nama-file"></p>
         <div id="kotak-banding" class="kotak-banding">
           <div id="isi-banding" class="isi-banding">
@@ -116,11 +122,6 @@
           <a id="unduh" class="tombol besar" aria-disabled="true">Unduh hasil</a>
         </div>
 
-        <div id="blok-daftar" hidden>
-          <p id="ringkasan" class="ringkasan" aria-live="polite"></p>
-          <div class="aksi"><button type="button" id="unduh-zip" class="tombol" disabled>Unduh semua (ZIP)</button></div>
-          <ul id="daftar" class="daftar"></ul>
-        </div>
         <div class="aksi bawah">
           <label class="tombol kedua" for="input-file">Tambah foto</label>
           <button type="button" id="kosongkan" class="tombol kedua">Kosongkan</button>
