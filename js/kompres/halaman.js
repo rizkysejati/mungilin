@@ -1,7 +1,7 @@
 // Penghubung antarmuka halaman kompres dengan mesin.
 (function () {
   var KUNCI = 'mungilin-kompres';
-  var BAWAAN = { mode: 'target', kualitas: 75, target: 200, format: 'asli', ubah: 'tidak', nilaiUbah: '', latar: '#ffffff' };
+  var BAWAAN = { mode: 'target', kualitas: 75, target: 200, format: 'asli', ubah: 'tidak', nilaiUbah: '', latar: '#ffffff', hapusExif: true };
   var atur = M.simpanan.baca(KUNCI, BAWAAN);
   var $ = function (id) { return document.getElementById(id); };
   var MAKS = 50;
@@ -26,6 +26,10 @@
     $('nilai-ubah').hidden = atur.ubah === 'tidak';
     if (document.activeElement !== $('nilai-ubah')) $('nilai-ubah').value = atur.nilaiUbah;
     $('latar').value = atur.latar;
+    $('hapus-exif').checked = atur.hapusExif;
+    $('info-exif').textContent = atur.hapusExif
+      ? 'Lokasi GPS dan data kamera dibuang, jadi aman dibagikan.'
+      : 'EXIF (termasuk lokasi bila ada) dipertahankan, hanya untuk JPG yang hasilnya tetap JPG.';
     var tipe = daftar.map(function (it) { return M.kompres.tipeHasil(it.file, atur.format); });
     $('info-png').hidden = tipe.indexOf('image/png') < 0;
     $('blok-latar').hidden = !daftar.some(function (it, i) { return tipe[i] === 'image/jpeg' && /png|webp|gif|svg|avif/.test(it.file.type); });
@@ -77,12 +81,16 @@
       it.lebar = sumber.lebar; it.tinggi = sumber.tinggi;
       if (!it.mini) it.mini = miniatur(sumber);
 
+      var exif = atur.hapusExif || M.kompres.tipeHasil(it.file, atur.format) !== 'image/jpeg'
+        ? null : await M.metadata.ambilExif(it.file);
       // x1000 supaya lolos portal yang menghitung 1 KB = 1000 maupun 1024 byte
+      var batas = atur.target * 1000 - (exif ? exif.length : 0);
       var h = await M.kompres.proses(it.file, sumber, {
-        mode: atur.mode, kualitas: +atur.kualitas, batasByte: atur.target * 1000,
+        mode: atur.mode, kualitas: +atur.kualitas, batasByte: batas,
         format: atur.format, ubah: atur.ubah, nilaiUbah: +atur.nilaiUbah, latar: atur.latar
       }, batal);
       if (!h || batal()) return;
+      if (exif) h.blob = M.metadata.tempelExif(h.blob, exif);
       pasangHasil(it, h);
       it.bersih = await calonAsli(it, h);
     } catch (e) {
@@ -102,7 +110,7 @@
   async function calonAsli(it, h) {
     if (h.blob.size < it.file.size || h.tipe !== it.file.type || atur.ubah !== 'tidak' || !M.metadata.bisaBersihkan(it.file.type)) return null;
     try {
-      var b = await M.metadata.bersihkan(it.file);
+      var b = atur.hapusExif ? await M.metadata.bersihkan(it.file) : it.file;
       if (b.size >= h.blob.size) return null;
       if (atur.mode === 'target' && b.size > atur.target * 1000) return null;
       return b;
@@ -188,13 +196,14 @@
       $('gambar-hasil').removeAttribute('src');
       a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true');
     }
+    $('pakai-asli').textContent = atur.hapusExif ? 'Pakai file asli, hapus EXIF saja' : 'Pakai file asli';
     $('pakai-asli').hidden = !(ada && it.bersih && !it.hasil.asli);
     $('hemat').textContent = ada ? teksHemat(persen(it.file.size, it.hasil.blob.size)) : '';
 
     var c = [];
     if (it.status === 'gagal') c.push(it.pesan);
     else if (!ada) c.push('Sedang mengecilkan...');
-    else if (it.hasil.asli) c.push('Memakai file asli tanpa kompres ulang, EXIF sudah dibuang.');
+    else if (it.hasil.asli) c.push(atur.hapusExif ? 'Memakai file asli tanpa kompres ulang, EXIF sudah dibuang.' : 'Memakai file asli apa adanya.');
     else {
       if (it.hasil.dibatasi) c.push('Dimensi diperkecil agar muat di memori perangkat.');
       if (atur.mode === 'target' && it.hasil.lebar < it.lebar) c.push('Dimensi ikut diperkecil demi mencapai target.');
@@ -314,6 +323,7 @@
   };
   $('nilai-ubah').oninput = function () { ubahAtur('nilaiUbah', this.value); };
   $('latar').oninput = function () { ubahAtur('latar', this.value); };
+  $('hapus-exif').onchange = function () { ubahAtur('hapusExif', this.checked); };
   $('reset').onclick = function () {
     atur = Object.assign({}, BAWAAN);
     M.simpanan.hapus(KUNCI);

@@ -90,6 +90,18 @@
     bersihkan: async function (file) {
       var a = await baca(file);
       return file.type === 'image/png' ? png(a) : file.type === 'image/webp' ? webp(a) : jpeg(a);
+    },
+    // Segmen Exif asli dengan orientasi direset (gambar hasil sudah tegak).
+    ambilExif: async function (file) {
+      if (file.type !== 'image/jpeg') return null;
+      var s = segmenExif(await baca(file));
+      if (!s) return null;
+      var o = cariOrientasi(s);
+      if (o) new DataView(s.buffer).setUint16(o.pos, 1, o.le);
+      return s;
+    },
+    tempelExif: function (blob, exif) {
+      return gabung([blob.slice(0, 2), exif, blob.slice(2)], 'image/jpeg');
     }
   };
 })();
