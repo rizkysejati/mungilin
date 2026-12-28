@@ -10,3 +10,4 @@
 | Logo | `assets/logo.svg` |
 | Jumlah foto maksimal / diproses bersamaan | `js/kompres/halaman.js`, `MAKS` dan `PARALEL` |
 | Pembanding geser dan zoom | `js/kompres/banding.js` |
+| Buang metadata tanpa kompres ulang | `js/kompres/metadata.js` |
