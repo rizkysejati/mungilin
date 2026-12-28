@@ -92,17 +92,24 @@
 
       <div class="panel hasil">
         <p id="nama-file" class="nama-file"></p>
-        <div class="banding">
-          <figure>
-            <div class="bingkai"><img id="gambar-asli" alt="Foto asli"></div>
-            <figcaption>Asli<br><strong id="ukuran-asli">-</strong> <span id="dimensi-asli"></span></figcaption>
-          </figure>
-          <figure>
-            <div class="bingkai"><img id="gambar-hasil" alt="Foto hasil kompres"><div id="muter" class="muter" hidden></div></div>
-            <figcaption>Hasil<br><strong id="ukuran-hasil">-</strong> <span id="dimensi-hasil"></span></figcaption>
-          </figure>
+        <div id="kotak-banding" class="kotak-banding">
+          <div id="isi-banding" class="isi-banding">
+            <img id="gambar-asli" alt="Foto asli" draggable="false">
+            <img id="gambar-hasil" alt="Foto hasil kompres" draggable="false">
+            <div id="garis" class="garis" hidden></div>
+          </div>
         </div>
-        <div class="progres" id="progres" hidden><i></i></div>
+        <div id="muter" class="progres" hidden><i></i></div>
+        <input id="geser" type="range" min="0" max="100" value="50" aria-label="Geser pembanding: kiri asli, kanan hasil">
+        <div class="zoom" role="group" aria-label="Perbesar">
+          <button type="button" data-zoom="1" aria-pressed="true">Pas</button>
+          <button type="button" data-zoom="2" aria-pressed="false">2×</button>
+          <button type="button" data-zoom="4" aria-pressed="false">4×</button>
+        </div>
+        <div class="keterangan">
+          <p>Asli (kiri)<br><strong id="ukuran-asli">-</strong> <span id="dimensi-asli"></span></p>
+          <p>Hasil (kanan)<br><strong id="ukuran-hasil">-</strong> <span id="dimensi-hasil"></span></p>
+        </div>
         <p id="status" class="status" role="status" aria-live="polite"></p>
         <p id="hemat" class="hemat"></p>
         <div class="aksi">
@@ -140,6 +147,7 @@
   <script src="js/ui/komponen.js"></script>
   <script src="js/core/unggah.js"></script>
   <script src="js/kompres/mesin.js"></script>
+  <script src="js/kompres/banding.js"></script>
   <script src="js/kompres/halaman.js"></script>
 </body>
 </html>
