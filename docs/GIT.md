@@ -7,6 +7,7 @@
 - v2 (PR 5): pilihan simpan atau hapus EXIF
 - v2 (PR 6): saran WebP untuk PNG yang terpaksa diperkecil
 - v3: halaman ubah ukuran
+- v3: halaman ubah format
 
 ## Pertama kali saja
 1. Buat repo kosong `mungilin` di GitHub.

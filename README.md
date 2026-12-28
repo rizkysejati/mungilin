@@ -19,6 +19,7 @@ Website gratis untuk mengecilkan ukuran foto. Semua diproses di peramban; foto t
 
 ## Versi 3
 - Halaman Ubah ukuran: piksel, persen, preset pas foto dan media sosial
+- Halaman Ubah format: JPG, PNG, WebP (juga dari GIF, BMP, SVG)
 
 ## Menjalankan lokal
 `python -m http.server 8000` lalu buka http://localhost:8000
