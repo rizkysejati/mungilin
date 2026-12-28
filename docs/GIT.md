@@ -1,0 +1,16 @@
+# Riwayat versi
+- v1: kerangka, tema pastel, kompres satu foto (target ukuran dan kualitas), halaman privasi
+
+## Pertama kali saja
+1. Buat repo kosong `mungilin` di GitHub.
+2. Di folder proyek: `git init -b main` lalu `git remote add origin https://github.com/rizkysejati/mungilin.git`
+
+## Tiap versi
+    git add -A
+    git commit -m "judul commit"
+    git tag v1
+    git push origin main --tags
+
+## Deploy Vercel (sekali)
+Vercel > Add New > Project > impor repo `mungilin` > Framework Preset: Other > Deploy.
+Setelah itu setiap push ke `main` otomatis tayang. Tekan Ctrl+F5 untuk memuat versi baru.

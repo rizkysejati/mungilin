@@ -1,0 +1,10 @@
+# Panduan edit
+| Ingin ubah | File |
+|---|---|
+| Warna palet | `css/style.css`, bagian `:root` paling atas |
+| Teks beranda | `index.html` |
+| Tombol preset KB | `index.html`, atribut `data-kb` |
+| Pengaturan bawaan | `js/kompres/halaman.js`, variabel `BAWAAN` |
+| Batas ukuran file (60 MB) | `js/core/unggah.js` |
+| Cara mencari target ukuran | `js/kompres/mesin.js`, fungsi `cariTarget` |
+| Logo | `assets/logo.svg` |

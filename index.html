@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mungilin: Kompres Foto Gratis, Tanpa Upload ke Server</title>
+  <meta name="description" content="Kecilkan ukuran foto ke 100 KB, 200 KB, atau sesukamu. Gratis, cepat, dan fotomu tidak pernah diunggah ke server.">
+  <meta property="og:title" content="Mungilin: Kompres Foto Gratis">
+  <meta property="og:description" content="Kecilkan foto langsung di perambanmu. Fotomu tidak diunggah ke mana pun.">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/ui/tema.js"></script>
+</head>
+<body>
+  <header class="atas">
+    <a class="merek" href="index.html"><img src="assets/logo.svg" alt="" width="36" height="36">Mungilin</a>
+    <nav aria-label="Menu utama">
+      <a href="#alat">Alat</a>
+      <a href="pages/privasi.html">Privasi</a>
+      <button type="button" class="tombol-tema" data-tema aria-label="Ganti mode terang atau gelap">◐</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Bikin fotomu <span>mungil</span></h1>
+      <p>Kecilkan ukuran foto dalam 3 klik. <strong>Fotomu tidak diunggah ke server mana pun</strong>, semuanya diproses di perangkatmu.</p>
+    </section>
+
+    <section id="unggah" class="area-unggah" aria-label="Pilih foto">
+      <div class="ikon-unggah" aria-hidden="true"><img src="assets/logo.svg" alt="" width="72" height="72"></div>
+      <label class="tombol besar" for="input-file">Pilih foto</label>
+      <input id="input-file" class="sr-only" type="file" accept="image/*">
+      <label class="tombol kedua khusus-hp" for="input-kamera">Ambil dari kamera</label>
+      <input id="input-kamera" class="sr-only" type="file" accept="image/*" capture="environment">
+      <p class="redup">atau seret ke sini, atau tekan Ctrl+V untuk menempel</p>
+    </section>
+
+    <noscript><p class="catatan">Mungilin butuh JavaScript untuk memproses foto di perangkatmu.</p></noscript>
+
+    <section id="kerja" class="kerja" hidden>
+      <div class="panel atur">
+        <div class="pil" role="group" aria-label="Mode kompres">
+          <button type="button" data-mode="target">Target ukuran</button>
+          <button type="button" data-mode="kualitas">Atur kualitas</button>
+        </div>
+
+        <div id="blok-target">
+          <label for="target">Ukuran maksimal (KB)</label>
+          <input id="target" type="number" min="5" max="50000" step="1" inputmode="numeric">
+          <div class="preset">
+            <button type="button" data-kb="50">50 KB</button>
+            <button type="button" data-kb="100">100 KB</button>
+            <button type="button" data-kb="200">200 KB</button>
+            <button type="button" data-kb="500">500 KB</button>
+            <button type="button" data-kb="1024">1 MB</button>
+            <button type="button" data-kb="2048">2 MB</button>
+          </div>
+        </div>
+
+        <div id="blok-kualitas">
+          <label for="kualitas">Kualitas: <output id="nilai-kualitas">75</output></label>
+          <input id="kualitas" type="range" min="1" max="100">
+          <p id="info-png" class="redup kecil" hidden>Untuk PNG, slider mengatur jumlah warna. Nilai 100 tidak mengurangi warna.</p>
+        </div>
+
+        <label for="format">Format hasil</label>
+        <select id="format">
+          <option value="asli">Sama seperti asli</option>
+          <option value="image/jpeg">JPG</option>
+          <option value="image/png">PNG</option>
+          <option value="image/webp">WebP</option>
+        </select>
+
+        <label for="ubah">Ubah dimensi</label>
+        <select id="ubah">
+          <option value="tidak">Tidak diubah</option>
+          <option value="sisi">Sisi terpanjang maksimal (px)</option>
+          <option value="persen">Persentase (%)</option>
+        </select>
+        <input id="nilai-ubah" type="number" min="1" inputmode="numeric" aria-label="Nilai ubah dimensi" hidden>
+
+        <div id="blok-latar" hidden>
+          <label for="latar">Warna latar pengganti transparan</label>
+          <input id="latar" type="color">
+        </div>
+
+        <p class="catatan">Data lokasi dan kamera (EXIF) otomatis dibuang dari hasil.</p>
+        <button type="button" id="reset" class="tombol kedua">Reset pengaturan</button>
+      </div>
+
+      <div class="panel hasil">
+        <p id="nama-file" class="nama-file"></p>
+        <div class="banding">
+          <figure>
+            <div class="bingkai"><img id="gambar-asli" alt="Foto asli"></div>
+            <figcaption>Asli<br><strong id="ukuran-asli">-</strong> <span id="dimensi-asli"></span></figcaption>
+          </figure>
+          <figure>
+            <div class="bingkai"><img id="gambar-hasil" alt="Foto hasil kompres"><div id="muter" class="muter" hidden></div></div>
+            <figcaption>Hasil<br><strong id="ukuran-hasil">-</strong> <span id="dimensi-hasil"></span></figcaption>
+          </figure>
+        </div>
+        <div class="progres" id="progres" hidden><i></i></div>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+        <p id="hemat" class="hemat"></p>
+        <div class="aksi">
+          <a id="unduh" class="tombol besar" aria-disabled="true">Unduh hasil</a>
+          <label class="tombol kedua" for="input-file">Ganti foto</label>
+        </div>
+      </div>
+    </section>
+
+    <section id="alat">
+      <h2>Alat lainnya</h2>
+      <div class="kisi">
+        <a class="kartu c1" href="#unggah"><b>Kompres foto</b><span>Target KB atau atur kualitas</span></a>
+        <div class="kartu c2 nanti"><b>Ubah ukuran</b><span>Segera. Sementara pakai “Ubah dimensi” di atas</span></div>
+        <div class="kartu c3 nanti"><b>Ubah format</b><span>Segera, termasuk HEIC</span></div>
+        <div class="kartu c4 nanti"><b>Potong &amp; putar</b><span>Segera</span></div>
+        <div class="kartu c1 nanti"><b>Foto ke PDF</b><span>Segera</span></div>
+        <div class="kartu c2 nanti"><b>Pas foto</b><span>Segera</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Mungilin. Fotomu tetap di perangkatmu. <a href="pages/privasi.html">Privasi</a></footer>
+
+  <script src="js/core/util.js"></script>
+  <script src="js/ui/komponen.js"></script>
+  <script src="js/core/unggah.js"></script>
+  <script src="js/kompres/mesin.js"></script>
+  <script src="js/kompres/halaman.js"></script>
+</body>
+</html>
