@@ -9,8 +9,29 @@
     return c;
   }
 
+  // Foto iPhone (HEIC) diubah dulu ke JPG; pustakanya hanya dimuat saat dibutuhkan.
+  var hasilHeic = new WeakMap(), muatHeic = null;
+  function adalahHeic(f) { return /\.(heic|heif)$/i.test(f.name || '') || /hei[cf]/.test(f.type); }
+  function dariHeic(file) {
+    if (!hasilHeic.has(file)) {
+      muatHeic = muatHeic || muatSkrip(M.akar + 'js/vendor/heic-to.js').catch(function (e) { muatHeic = null; throw e; });
+      var janji = muatHeic.then(function () { return window.HeicTo({ blob: file, type: 'image/jpeg', quality: 0.95 }); });
+      janji.catch(function () { hasilHeic.delete(file); });
+      hasilHeic.set(file, janji);
+    }
+    return hasilHeic.get(file);
+  }
+
   // Buka file jadi sumber gambar. Orientasi EXIF diterapkan oleh peramban.
   function buka(file) {
+    if (adalahHeic(file)) {
+      return dariHeic(file).then(function (jpg) {
+        return muatGambar(jpg).then(function (s) { s.tampil = jpg; return s; });
+      });
+    }
+    return muatGambar(file);
+  }
+  function muatGambar(file) {
     return new Promise(function (ok, gagal) {
       var url = URL.createObjectURL(file), img = new Image();
       img.onload = function () {

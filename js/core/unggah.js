@@ -4,8 +4,7 @@ M.pasangUnggah = function (opsi) {
 
   function alasanTolak(f) {
     var nama = (f.name || '').toLowerCase();
-    if (/\.(heic|heif)$/.test(nama) || /hei[cf]/.test(f.type)) return 'HEIC belum didukung (hadir di versi 3)';
-    if (!/^image\//.test(f.type) && !/\.(jpe?g|png|webp|gif|bmp|avif|svg)$/.test(nama)) return 'bukan format gambar yang didukung';
+    if (!/^image\//.test(f.type) && !/\.(jpe?g|png|webp|gif|bmp|avif|svg|heic|heif)$/.test(nama)) return 'bukan format gambar yang didukung';
     if (f.size > 60 * 1048576) return 'lebih dari 60 MB';
     return null;
   }
