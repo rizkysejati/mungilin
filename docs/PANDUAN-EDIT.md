@@ -19,3 +19,4 @@
 | Warna latar pas foto | `pages/pas-foto.html`, `select id="latar"` |
 | Daftar ukuran ikon favicon | `js/favicon/halaman.js`, `DAFTAR` |
 | Pertanyaan di halaman Bantuan | `pages/bantuan.html` (ubah juga blok `application/ld+json` di atasnya) |
+| Daftar alat di pencarian (tambahkan setiap ada alat baru) | `js/ui/cari.js`, `ALAT` |

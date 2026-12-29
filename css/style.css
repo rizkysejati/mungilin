@@ -102,6 +102,12 @@ footer{text-align:center;color:var(--redup);padding:32px 0;font-size:.9rem}
 .tanya summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;gap:8px}
 .tanya summary::before{content:"+";color:var(--tautan)}
 .tanya[open] summary::before{content:"–"}
+dialog.cari{text-align:left;max-width:min(440px,100% - 32px);width:100%;padding:16px}
+.cari input{width:100%;min-height:46px;border-radius:14px;border:1px solid var(--garis);background:var(--latar);color:var(--teks);font:inherit;padding:8px 12px}
+.cari ul{list-style:none;padding:0;margin:10px 0;max-height:45vh;overflow:auto}
+.cari li a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:12px;text-decoration:none;color:var(--teks)}
+.cari li a.pilih,.cari li a:hover{background:var(--c2);color:var(--di-pastel)}
+@media (max-width:479px){.atas nav a:not([href*="#alat"]){display:none}}
 dialog{border:0;border-radius:24px;padding:24px;max-width:min(400px,100% - 32px);background:var(--panel);color:var(--teks);text-align:center}
 dialog::backdrop{background:#0008}
 dialog h2{margin-top:0}
