@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kompres PDF | Mungilin</title>
+  <meta name="description" content="Kecilkan ukuran PDF hasil scan atau berisi gambar. Gratis, di perangkatmu.">
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/ui/tema.js"></script>
+</head>
+<body>
+  <header class="atas">
+    <a class="merek" href="../index.html"><img src="../assets/logo.svg" alt="" width="36" height="36">Mungilin</a>
+    <nav aria-label="Menu utama">
+      <a href="../index.html">Kompres</a>
+      <a href="../index.html#alat">Alat</a>
+      <button type="button" class="tombol-tema" data-tema aria-label="Ganti mode terang atau gelap">◐</button>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <h1>Kompres <span>PDF</span></h1>
+      <p>Paling cocok untuk PDF hasil scan. <strong>File-mu tidak diunggah ke server mana pun.</strong></p>
+    </section>
+    <section id="unggah" class="area-unggah" aria-label="Pilih PDF">
+      <label class="tombol besar" for="input-file">Pilih PDF</label>
+      <input id="input-file" class="sr-only" type="file" accept="application/pdf,.pdf">
+      <p class="redup">atau seret ke sini, atau tekan Ctrl+V untuk menempel</p>
+    </section>
+    <section id="kerja" class="kerja" hidden>
+      <div class="panel atur">
+        <label for="tingkat">Tingkat kompresi</label>
+        <select id="tingkat"><option value="kuat">Kuat (paling kecil)</option><option value="sedang" selected>Sedang</option><option value="ringan">Ringan (paling jelas)</option></select>
+        <p class="catatan"><strong>Perhatian:</strong> halaman diubah jadi gambar, jadi teks di hasil tidak bisa dipilih, disalin, atau dicari, dan tautan hilang. Simpan file aslimu.</p>
+      </div>
+      <div class="panel hasil">
+        <p id="nama-file" class="nama-file"></p>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+        <p id="hemat" class="hemat"></p>
+        <div class="aksi">
+          <button type="button" id="mulai" class="tombol besar">Kompres PDF</button>
+          <a id="unduh" class="tombol besar" hidden>Unduh hasil</a>
+          <label class="tombol kedua" for="input-file">Ganti PDF</label>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>Mungilin. Fotomu tetap di perangkatmu. <a href="privasi.html">Privasi</a></footer>
+  <script src="../js/core/util.js"></script>
+  <script src="../js/ui/komponen.js"></script>
+  <script src="../js/core/unggah.js"></script>
+  <script src="../js/pdf/umum.js"></script>
+  <script src="../js/pdf/kompres.js"></script>
+</body>
+</html>
