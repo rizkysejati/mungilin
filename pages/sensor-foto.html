@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sensor dan Buram Foto | Mungilin</title>
+  <meta name="description" content="Tutup NIK, wajah, atau plat nomor pada foto sebelum dibagikan. Gratis, di perangkatmu.">
+  <link rel="canonical" href="https://mungilin.vercel.app/pages/sensor-foto">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mungilin">
+  <meta property="og:title" content="Sensor dan Buram Foto | Mungilin">
+  <meta property="og:description" content="Tutup NIK, wajah, atau plat nomor pada foto sebelum dibagikan. Gratis, di perangkatmu.">
+  <meta property="og:url" content="https://mungilin.vercel.app/pages/sensor-foto">
+  <meta property="og:image" content="https://mungilin.vercel.app/assets/pratinjau.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#5B4FE0">
+  <link rel="apple-touch-icon" href="../assets/icon-192.png">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/ui/tema.js"></script>
+</head>
+<body>
+  <header class="atas">
+    <a class="merek" href="../index.html"><img src="../assets/logo.svg" alt="" width="36" height="36">Mungilin</a>
+    <nav aria-label="Menu utama">
+      <a href="../index.html">Kompres</a>
+      <a href="../index.html#alat">Alat</a>
+      <button type="button" class="tombol-tema" data-tema aria-label="Ganti mode terang atau gelap">◐</button>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <h1>Sensor <span>foto</span></h1>
+      <p>Tutup data pribadi sebelum foto dibagikan. <strong>File-mu tidak diunggah ke server mana pun.</strong></p>
+    </section>
+    <section id="unggah" class="area-unggah" aria-label="Pilih foto">
+      <label class="tombol besar" for="input-file">Pilih foto</label>
+      <input id="input-file" class="sr-only" type="file" accept="image/*,.heic,.heif">
+      <p class="redup">atau seret ke sini, atau tekan Ctrl+V untuk menempel</p>
+    </section>
+    <section id="kerja" class="kerja" hidden>
+      <div class="panel atur">
+        <label for="jenis">Cara menutup (untuk kotak berikutnya)</label>
+        <select id="jenis"><option value="hitam">Kotak hitam (paling aman)</option><option value="mosaik">Mosaik</option><option value="buram">Buram</option></select>
+        <p class="catatan">Untuk NIK, nomor rekening, atau data penting, pakai kotak hitam. Mosaik dan buram kadang masih bisa ditebak.</p>
+        <button type="button" id="tambah" class="tombol kedua">Tambah kotak di tengah</button>
+        <button type="button" id="urung" class="tombol kedua">Batalkan kotak terakhir</button>
+        <button type="button" id="bersih" class="tombol kedua">Hapus semua kotak</button>
+        <label class="tombol kedua" for="input-file">Ganti foto</label>
+      </div>
+      <div class="panel hasil">
+        <div class="papan"><canvas id="kanvas" class="sensor" tabindex="0" aria-label="Foto. Seret untuk membuat kotak sensor. Panah menggeser kotak terakhir, Shift dan panah mengubah ukurannya."></canvas></div>
+        <p id="status" class="status" role="status">Seret di atas bagian yang mau ditutup.</p>
+        <div class="aksi"><button type="button" id="unduh" class="tombol besar">Unduh hasil</button></div>
+      </div>
+    </section>
+  </main>
+  <footer>Mungilin. Fotomu tetap di perangkatmu. <a href="bantuan.html">Bantuan</a> · <a href="tentang.html">Tentang</a> · <a href="privasi.html">Privasi</a></footer>
+  <script src="../js/core/util.js"></script>
+  <script src="../js/ui/komponen.js"></script>
+  <script src="../js/core/unggah.js"></script>
+  <script src="../js/kompres/mesin.js"></script>
+  <script src="../js/sensor/halaman.js"></script>
+  <script src="../js/ui/cari.js"></script>
+</body>
+</html>
