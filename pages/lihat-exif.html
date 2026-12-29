@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lihat dan Hapus EXIF Foto | Mungilin</title>
+  <meta name="description" content="Lihat data kamera dan lokasi GPS di dalam foto, lalu hapus tanpa mengurangi kualitas. Gratis, di perangkatmu.">
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/ui/tema.js"></script>
+</head>
+<body>
+  <header class="atas">
+    <a class="merek" href="../index.html"><img src="../assets/logo.svg" alt="" width="36" height="36">Mungilin</a>
+    <nav aria-label="Menu utama">
+      <a href="../index.html">Kompres</a>
+      <a href="../index.html#alat">Alat</a>
+      <button type="button" class="tombol-tema" data-tema aria-label="Ganti mode terang atau gelap">◐</button>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <h1>Lihat &amp; hapus <span>EXIF</span></h1>
+      <p>Cek kamera, waktu, dan lokasi yang tersimpan di foto. <strong>File-mu tidak diunggah ke server mana pun.</strong></p>
+    </section>
+    <section id="unggah" class="area-unggah" aria-label="Pilih foto">
+      <label class="tombol besar" for="input-file">Pilih foto</label>
+      <input id="input-file" class="sr-only" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+      <p class="redup">atau seret ke sini, atau tekan Ctrl+V untuk menempel</p>
+    </section>
+    <section id="kerja" class="kerja satu" hidden>
+      <div class="panel hasil">
+        <p id="ringkasan" class="ringkasan" aria-live="polite"></p>
+        <div class="aksi"><button type="button" id="unduh-zip" class="tombol" hidden>Unduh semua tanpa metadata (ZIP)</button></div>
+        <ul id="daftar" class="daftar-exif"></ul>
+        <div class="aksi bawah">
+          <label class="tombol kedua" for="input-file">Tambah foto</label>
+          <button type="button" id="kosongkan" class="tombol kedua">Kosongkan</button>
+        </div>
+        <p class="catatan">Metadata dibuang tanpa mengompres ulang, jadi kualitas foto tidak berubah. Pada JPG, arah putar foto tetap dipertahankan.</p>
+      </div>
+    </section>
+  </main>
+  <footer>Mungilin. Fotomu tetap di perangkatmu. <a href="privasi.html">Privasi</a></footer>
+  <script src="../js/core/util.js"></script>
+  <script src="../js/ui/komponen.js"></script>
+  <script src="../js/core/unggah.js"></script>
+  <script src="../js/kompres/metadata.js"></script>
+  <script src="../js/exif/halaman.js"></script>
+</body>
+</html>
