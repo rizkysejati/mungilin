@@ -7,3 +7,5 @@ JSZip 3.10.1 - MIT License (pilihan lisensi ganda MIT/GPLv3) - Copyright (c) Stu
 
 heic-to 1.6.7 - LGPL-3.0 - https://github.com/hoppergee/heic-to (berisi libheif, LGPL-3.0, https://github.com/strukturag/libheif)
 Dipakai apa adanya sebagai file terpisah; boleh diganti dengan versi lain. Teks lisensi: https://www.gnu.org/licenses/lgpl-3.0.html
+
+pdf-lib 1.17.1 - MIT License - Copyright (c) Andrew Dillon - https://github.com/Hopding/pdf-lib
