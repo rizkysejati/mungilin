@@ -47,6 +47,9 @@ Website gratis untuk mengecilkan ukuran foto. Semua diproses di peramban; foto t
 - Sensor foto: kotak hitam, mosaik, atau buram
 - Foto tanda tangan di kertas jadi PNG transparan
 
+## Versi 8
+- Watermark "HANYA UNTUK ..." untuk salinan KTP dan dokumen
+
 ## Menjalankan lokal
 `python -m http.server 8000` lalu buka http://localhost:8000
 
