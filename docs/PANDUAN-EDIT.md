@@ -22,3 +22,4 @@
 | Daftar alat di pencarian (tambahkan setiap ada alat baru) | `js/ui/cari.js`, `ALAT` |
 | Alamat situs untuk SEO (kalau ganti domain) | `sitemap.xml`, `robots.txt`, tag `canonical` dan `og:` di tiap halaman |
 | Gambar pratinjau saat link dibagikan | `assets/pratinjau.png` (1200×630) |
+| File baru supaya ikut offline, dan nomor versi cache | `sw.js`, `AWAL` dan `VERSI` |
