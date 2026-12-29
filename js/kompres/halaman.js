@@ -1,7 +1,7 @@
 // Penghubung antarmuka halaman kompres dengan mesin.
 (function () {
   var KUNCI = 'mungilin-kompres';
-  var BAWAAN = { mode: 'target', kualitas: 75, target: 200, format: 'asli', ubah: 'tidak', nilaiUbah: '', latar: '#ffffff', hapusExif: true };
+  var BAWAAN = { mode: 'target', kualitas: 75, target: 200, minimal: 0, format: 'asli', ubah: 'tidak', nilaiUbah: '', latar: '#ffffff', hapusExif: true };
   var atur = M.simpanan.baca(KUNCI, BAWAAN);
   var $ = function (id) { return document.getElementById(id); };
   var minta = +new URLSearchParams(location.search).get('target');
@@ -21,6 +21,7 @@
     $('blok-target').hidden = atur.mode !== 'target';
     $('blok-kualitas').hidden = atur.mode !== 'kualitas';
     if (document.activeElement !== $('target')) $('target').value = atur.target;
+    if (document.activeElement !== $('minimal')) $('minimal').value = atur.minimal || '';
     $('kualitas').value = atur.kualitas;
     $('nilai-kualitas').textContent = atur.kualitas;
     $('format').value = atur.format;
@@ -79,6 +80,9 @@
     it.status = 'proses'; segarkan(it);
     try {
       if (atur.mode === 'target' && !(atur.target >= 5)) throw new Error('isi');
+      // x1024 supaya lolos portal yang menghitung 1 KB = 1000 maupun 1024 byte
+      var minByte = atur.mode === 'target' ? (atur.minimal || 0) * 1024 : 0;
+      if (minByte && minByte > atur.target * 1000) throw new Error('rentang');
       try { sumber = await M.kompres.buka(it.file); } catch (e) { throw new Error('rusak'); }
       it.lebar = sumber.lebar; it.tinggi = sumber.tinggi;
       // HEIC tidak bisa ditampilkan peramban, pakai versi JPG untuk pembanding
@@ -96,12 +100,15 @@
       }, batal);
       if (!h || batal()) return;
       if (exif) h.blob = M.metadata.tempelExif(h.blob, exif);
+      if (h.blob.size < minByte && h.tipe === 'image/jpeg') { h.blob = await M.metadata.tambahIsi(h.blob, minByte); h.ditambah = true; }
+      h.kurang = h.blob.size < minByte;
       pasangHasil(it, h);
       it.bersih = await calonAsli(it, h);
     } catch (e) {
       if (batal()) return;
       it.status = 'gagal';
       it.pesan = e.message === 'mustahil' ? 'Target terlalu kecil. Naikkan target atau pilih JPG.'
+        : e.message === 'rentang' ? 'Ukuran minimal harus lebih kecil dari maksimal.'
         : e.message === 'isi' ? 'Isi ukuran target minimal 5 KB.'
         : e.message === 'rusak' ? 'Foto tidak bisa dibuka (rusak atau tidak didukung).'
         : 'Memori tidak cukup. Coba “Ubah dimensi” atau tutup tab lain.';
@@ -117,7 +124,7 @@
     try {
       var b = atur.hapusExif ? await M.metadata.bersihkan(it.file) : it.file;
       if (b.size >= h.blob.size) return null;
-      if (atur.mode === 'target' && b.size > atur.target * 1000) return null;
+      if (atur.mode === 'target' && (b.size > atur.target * 1000 || b.size < (atur.minimal || 0) * 1024)) return null;
       return b;
     } catch (e) { return null; }
   }
@@ -218,6 +225,8 @@
     else {
       if (it.hasil.dibatasi) c.push('Dimensi diperkecil agar muat di memori perangkat.');
       if (atur.mode === 'target' && it.hasil.lebar < it.lebar) c.push('Dimensi ikut diperkecil demi mencapai target.');
+      if (ada && it.hasil.ditambah) c.push('Ditambah data kosong supaya mencapai ukuran minimal. Tampilan foto tidak berubah.');
+      if (ada && it.hasil.kurang) c.push('Masih di bawah ukuran minimal. Pilih format JPG.');
       if (it.bersih) c.push('Hasilnya lebih besar dari asli. Pakai tombol di bawah supaya tidak membengkak.');
       else if (it.hasil.blob.size >= it.file.size) c.push('Foto aslinya sudah ringkas. Turunkan kualitas atau target.');
     }
@@ -328,6 +337,7 @@
   document.querySelectorAll('[data-mode]').forEach(function (b) { b.onclick = function () { ubahAtur('mode', b.dataset.mode); }; });
   document.querySelectorAll('[data-kb]').forEach(function (b) { b.onclick = function () { ubahAtur('target', +b.dataset.kb); }; });
   $('target').oninput = function () { ubahAtur('target', +this.value); };
+  $('minimal').oninput = function () { ubahAtur('minimal', Math.max(0, +this.value || 0)); };
   $('kualitas').oninput = function () { ubahAtur('kualitas', +this.value); };
   $('format').onchange = function () {
     daftar.forEach(function (it) { delete it.format; });

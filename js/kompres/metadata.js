@@ -100,6 +100,18 @@
       if (o) new DataView(s.buffer).setUint16(o.pos, 1, o.le);
       return s;
     },
+    // Tambah segmen komentar kosong ke JPG sampai ukurannya minimal sekian byte.
+    tambahIsi: async function (blob, minByte) {
+      var a = new Uint8Array(await blob.arrayBuffer()), i = 2;
+      while (i + 4 <= a.length && a[i] === 0xFF && a[i + 1] !== 0xDB && a[i + 1] !== 0xDA) i += (a[i + 2] << 8 | a[i + 3]) + 2;
+      var sisa = minByte - a.length, isi = [];
+      while (sisa > 0) {
+        var n = Math.max(4, Math.min(sisa, 65537)), s = new Uint8Array(n);
+        s[0] = 0xFF; s[1] = 0xFE; s[2] = (n - 2) >> 8; s[3] = (n - 2) & 255;
+        isi.push(s); sisa -= n;
+      }
+      return gabung([a.subarray(0, i)].concat(isi, [a.subarray(i)]), 'image/jpeg');
+    },
     tempelExif: function (blob, exif) {
       return gabung([blob.slice(0, 2), exif, blob.slice(2)], 'image/jpeg');
     }
