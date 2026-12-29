@@ -22,6 +22,8 @@ var AWAL = [
   'pages/watermark.html',
   'pages/gabung-pisah-pdf.html',
   'js/pdf/gabung.js',
+  'pages/sensor-foto.html',
+  'js/sensor/halaman.js',
   'css/style.css',
   'js/convert/halaman.js',
   'js/core/alat.js',

@@ -24,6 +24,7 @@
 - v6: PWA (pasang di HP, offline)
 - v7: target rentang ukuran (minimal dan maksimal)
 - v7: gabung dan pisah PDF
+- v7: sensor dan buram foto
 
 ## Pertama kali saja
 1. Buat repo kosong `mungilin` di GitHub.
