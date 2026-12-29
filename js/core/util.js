@@ -13,6 +13,23 @@ M.namaHasil = function (nama, tipe, akhiran) {
   return dasar + '-' + (akhiran || 'kompres') + '.' + ext;
 };
 
+M.muatSkrip = function (jalur) {
+  M.termuat = M.termuat || {};
+  return M.termuat[jalur] || (M.termuat[jalur] = new Promise(function (ok, gagal) {
+    var s = document.createElement('script');
+    s.src = M.akar + jalur; s.onload = ok;
+    s.onerror = function () { s.remove(); delete M.termuat[jalur]; gagal(new Error('muat')); };
+    document.head.appendChild(s);
+  }));
+};
+
+M.unduh = function (blob, nama) {
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = nama;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function () { URL.revokeObjectURL(a.href); }, 60000);
+};
+
 M.simpanan = {
   baca: function (kunci, bawaan) {
     try { return Object.assign({}, bawaan, JSON.parse(localStorage.getItem(kunci) || '{}')); }

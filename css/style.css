@@ -110,6 +110,7 @@ dialog h2{margin-top:0}
 .daftar-alat b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .daftar-alat span{font-size:.85rem;color:var(--redup)}
 .daftar-alat .tombol{min-height:40px;padding:6px 14px}
+.daftar-alat .ikon:disabled{opacity:.35;cursor:default}
 .daftar-alat .ikon{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--garis);background:var(--latar);color:var(--teks);cursor:pointer;font:inherit}
 .hero h1{font-size:clamp(1.8rem,6vw,3rem)}
 .alat-putar{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:14px}

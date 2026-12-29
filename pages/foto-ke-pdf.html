@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Foto ke PDF | Mungilin</title>
+  <meta name="description" content="Gabungkan beberapa foto menjadi satu PDF A4 atau Letter. Gratis, di perangkatmu.">
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/ui/tema.js"></script>
+</head>
+<body>
+  <header class="atas">
+    <a class="merek" href="../index.html"><img src="../assets/logo.svg" alt="" width="36" height="36">Mungilin</a>
+    <nav aria-label="Menu utama">
+      <a href="../index.html">Kompres</a>
+      <a href="../index.html#alat">Alat</a>
+      <button type="button" class="tombol-tema" data-tema aria-label="Ganti mode terang atau gelap">◐</button>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <h1>Foto ke <span>PDF</span></h1>
+      <p>Susun urutannya, lalu jadikan satu PDF. <strong>File-mu tidak diunggah ke server mana pun.</strong></p>
+    </section>
+    <section id="unggah" class="area-unggah" aria-label="Pilih foto">
+      <label class="tombol besar" for="input-file">Pilih foto</label>
+      <input id="input-file" class="sr-only" type="file" accept="image/*,.heic,.heif" multiple>
+      <p class="redup">atau seret ke sini, atau tekan Ctrl+V untuk menempel</p>
+    </section>
+    <section id="kerja" class="kerja" hidden>
+      <div class="panel atur">
+        <label for="kertas">Ukuran halaman</label>
+        <select id="kertas"><option value="a4">A4</option><option value="letter">Letter</option><option value="foto">Ikuti foto</option></select>
+        <div id="blok-margin"><label for="margin">Margin</label>
+        <select id="margin"><option value="0">Tanpa margin</option><option value="28" selected>Kecil (1 cm)</option><option value="57">Lebar (2 cm)</option></select></div>
+        <label for="mutu">Ukuran file PDF</label>
+        <select id="mutu"><option value="kecil">Kecil</option><option value="sedang" selected>Sedang</option><option value="tajam">Tajam</option></select>
+        <p class="catatan">Halaman A4/Letter otomatis tegak atau mendatar mengikuti foto.</p>
+      </div>
+      <div class="panel hasil">
+        <ol id="daftar" class="daftar-alat"></ol>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+        <div class="aksi"><button type="button" id="buat" class="tombol besar">Buat PDF</button></div>
+        <div class="aksi bawah">
+          <label class="tombol kedua" for="input-file">Tambah foto</label>
+          <button type="button" id="kosongkan" class="tombol kedua">Kosongkan</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>Mungilin. Fotomu tetap di perangkatmu. <a href="privasi.html">Privasi</a></footer>
+  <script src="../js/core/util.js"></script>
+  <script src="../js/ui/komponen.js"></script>
+  <script src="../js/core/unggah.js"></script>
+  <script src="../js/kompres/mesin.js"></script>
+  <script src="../js/pdf/buat.js"></script>
+</body>
+</html>

@@ -12,14 +12,14 @@ M.pasangUnggah = function (opsi) {
   function terima(daftar) {
     var lolos = [], tolak = [];
     Array.prototype.forEach.call(daftar || [], function (f) {
-      var a = alasanTolak(f);
+      var a = (opsi.alasanTolak || alasanTolak)(f);
       if (a) tolak.push((f.name || 'file') + ': ' + a); else lolos.push(f);
     });
     if (tolak.length) M.dialog('Sebagian file dilewati', tolak.slice(0, 5).join('; ') + (tolak.length > 5 ? '; dan ' + (tolak.length - 5) + ' lainnya' : ''));
     if (lolos.length) opsi.saatFile(lolos);
   }
 
-  document.querySelectorAll('input[type=file]').forEach(function (input) {
+  document.querySelectorAll('input[type=file]:not([data-bukan-foto])').forEach(function (input) {
     input.addEventListener('change', function () { terima(input.files); input.value = ''; });
   });
   ['dragenter', 'dragover'].forEach(function (ev) {

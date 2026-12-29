@@ -23,6 +23,9 @@ Website gratis untuk mengecilkan ukuran foto. Semua diproses di peramban; foto t
 - HEIC (iPhone) bisa dibuka di semua alat; pustaka heic-to (LGPL-3.0) dimuat hanya saat dibutuhkan
 - Halaman Potong dan putar: rasio bebas/preset, 90°, sudut bebas, balik
 
+## Versi 4
+- Foto ke PDF: urutkan, ukuran kertas, margin, tingkat kompresi (pdf-lib, dimuat saat dipakai)
+
 ## Menjalankan lokal
 `python -m http.server 8000` lalu buka http://localhost:8000
 
