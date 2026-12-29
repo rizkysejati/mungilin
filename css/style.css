@@ -150,6 +150,7 @@ dialog h2{margin-top:0}
 textarea{width:100%;border-radius:14px;border:1px solid var(--garis);background:var(--latar);color:var(--teks);padding:10px;font:.82rem ui-monospace,monospace;resize:vertical}
 .atur>.tombol{width:100%;margin-top:8px}
 canvas.sensor{max-width:100%;max-height:65vh;touch-action:none;cursor:crosshair}
+canvas.ttd{max-width:100%;max-height:50vh}
 .kotak-potong{position:absolute;box-sizing:border-box;border:2px solid #fff;outline:1px solid var(--aksen);box-shadow:0 0 0 9999px #0008;cursor:move;touch-action:none}
 .kotak-potong i{position:absolute;width:40px;height:40px;border:0 solid var(--c4)}
 .kotak-potong i[data-p=nw]{left:0;top:0;border-width:6px 0 0 6px;cursor:nwse-resize}

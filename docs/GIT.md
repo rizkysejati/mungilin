@@ -25,6 +25,7 @@
 - v7: target rentang ukuran (minimal dan maksimal)
 - v7: gabung dan pisah PDF
 - v7: sensor dan buram foto
+- v7: tanda tangan transparan
 
 ## Pertama kali saja
 1. Buat repo kosong `mungilin` di GitHub.

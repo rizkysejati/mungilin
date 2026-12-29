@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buat Tanda Tangan Transparan | Mungilin</title>
+  <meta name="description" content="Ubah foto tanda tangan di kertas menjadi PNG tanpa latar. Gratis, di perangkatmu.">
+  <link rel="canonical" href="https://mungilin.vercel.app/pages/tanda-tangan">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mungilin">
+  <meta property="og:title" content="Buat Tanda Tangan Transparan | Mungilin">
+  <meta property="og:description" content="Ubah foto tanda tangan di kertas menjadi PNG tanpa latar. Gratis, di perangkatmu.">
+  <meta property="og:url" content="https://mungilin.vercel.app/pages/tanda-tangan">
+  <meta property="og:image" content="https://mungilin.vercel.app/assets/pratinjau.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#5B4FE0">
+  <link rel="apple-touch-icon" href="../assets/icon-192.png">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/ui/tema.js"></script>
+</head>
+<body>
+  <header class="atas">
+    <a class="merek" href="../index.html"><img src="../assets/logo.svg" alt="" width="36" height="36">Mungilin</a>
+    <nav aria-label="Menu utama">
+      <a href="../index.html">Kompres</a>
+      <a href="../index.html#alat">Alat</a>
+      <button type="button" class="tombol-tema" data-tema aria-label="Ganti mode terang atau gelap">◐</button>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <h1>Tanda tangan <span>transparan</span></h1>
+      <p>Foto tanda tanganmu di kertas jadi PNG tanpa latar. <strong>File-mu tidak diunggah ke server mana pun.</strong></p>
+    </section>
+    <section id="unggah" class="area-unggah" aria-label="Pilih foto">
+      <label class="tombol besar" for="input-file">Pilih foto</label>
+      <input id="input-file" class="sr-only" type="file" accept="image/*,.heic,.heif">
+      <p class="redup">atau seret ke sini, atau tekan Ctrl+V untuk menempel</p>
+    </section>
+    <section id="kerja" class="kerja" hidden>
+      <div class="panel atur">
+        <label for="peka">Kepekaan: <output id="nilai-peka">30</output></label><input id="peka" type="range" min="5" max="100" value="30">
+        <label for="warna">Warna tinta</label>
+        <select id="warna"><option value="">Asli</option><option value="#111111">Hitam</option><option value="#1a3fb0">Biru</option></select>
+        <button type="button" id="putar" class="tombol kedua">Putar 90°</button>
+        <label class="tombol kedua" for="input-file">Ganti foto</label>
+        <p class="catatan">Hasil paling rapi: tulis dengan pulpen gelap di kertas putih polos, foto dari atas tanpa bayangan tangan.</p>
+      </div>
+      <div class="panel hasil">
+        <div class="papan"><canvas id="kanvas" class="ttd" role="img" aria-label="Hasil tanda tangan"></canvas></div>
+        <p id="status" class="status" role="status"></p>
+        <div class="aksi">
+          <button type="button" id="unduh" class="tombol besar">Unduh PNG transparan</button>
+          <button type="button" id="unduh-putih" class="tombol kedua">Unduh JPG latar putih</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>Mungilin. Fotomu tetap di perangkatmu. <a href="bantuan.html">Bantuan</a> · <a href="tentang.html">Tentang</a> · <a href="privasi.html">Privasi</a></footer>
+  <script src="../js/core/util.js"></script>
+  <script src="../js/ui/komponen.js"></script>
+  <script src="../js/core/unggah.js"></script>
+  <script src="../js/kompres/mesin.js"></script>
+  <script src="../js/ttd/halaman.js"></script>
+  <script src="../js/ui/cari.js"></script>
+</body>
+</html>

@@ -24,6 +24,8 @@ var AWAL = [
   'js/pdf/gabung.js',
   'pages/sensor-foto.html',
   'js/sensor/halaman.js',
+  'pages/tanda-tangan.html',
+  'js/ttd/halaman.js',
   'css/style.css',
   'js/convert/halaman.js',
   'js/core/alat.js',

@@ -45,6 +45,7 @@ Website gratis untuk mengecilkan ukuran foto. Semua diproses di peramban; foto t
 - Ukuran minimal dan maksimal (mis. 100-200 KB) untuk berkas pendaftaran
 - Gabung beberapa PDF, ambil halaman tertentu, atau pisah per halaman
 - Sensor foto: kotak hitam, mosaik, atau buram
+- Foto tanda tangan di kertas jadi PNG transparan
 
 ## Menjalankan lokal
 `python -m http.server 8000` lalu buka http://localhost:8000
