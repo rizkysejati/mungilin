@@ -37,6 +37,7 @@ Website gratis untuk mengecilkan ukuran foto. Semua diproses di peramban; foto t
 
 ## Versi 6
 - Halaman Bantuan (FAQ) dan Tentang
+- Cari alat dengan Ctrl+K atau tombol ⌕
 
 ## Menjalankan lokal
 `python -m http.server 8000` lalu buka http://localhost:8000

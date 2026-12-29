@@ -19,6 +19,7 @@
 - v5: palet warna
 - v5: favicon dan ikon aplikasi
 - v6: halaman Bantuan dan Tentang
+- v6: pencarian alat Ctrl+K
 
 ## Pertama kali saja
 1. Buat repo kosong `mungilin` di GitHub.
