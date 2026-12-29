@@ -16,6 +16,7 @@
 - v4: watermark
 - v5: pas foto
 - v5: lihat dan hapus EXIF
+- v5: palet warna
 
 ## Pertama kali saja
 1. Buat repo kosong `mungilin` di GitHub.

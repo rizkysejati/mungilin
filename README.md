@@ -32,6 +32,7 @@ Website gratis untuk mengecilkan ukuran foto. Semua diproses di peramban; foto t
 ## Versi 5
 - Pas foto 2x3, 3x4, 4x6 (300 dpi), lembar 4R/A4, latar merah/biru untuk latar polos
 - Lihat EXIF (kamera, waktu, GPS) dan hapus tanpa kompres ulang
+- Palet warna dari foto: salin HEX/CSS atau unduh PNG
 
 ## Menjalankan lokal
 `python -m http.server 8000` lalu buka http://localhost:8000
