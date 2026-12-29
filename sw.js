@@ -1,6 +1,6 @@
 // Service worker: situs tetap bisa dibuka tanpa internet.
 // Naikkan VERSI setiap kali merilis versi baru.
-var VERSI = 'mungilin-v6';
+var VERSI = 'mungilin-v7';
 var AWAL = [
   'index.html',
   'pages/bantuan.html',
