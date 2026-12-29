@@ -11,6 +11,7 @@
 - v3: dukungan HEIC (iPhone)
 - v3: potong dan putar
 - v4: foto ke PDF
+- v4: PDF ke foto
 
 ## Pertama kali saja
 1. Buat repo kosong `mungilin` di GitHub.
