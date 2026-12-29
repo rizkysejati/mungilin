@@ -35,6 +35,9 @@ Website gratis untuk mengecilkan ukuran foto. Semua diproses di peramban; foto t
 - Palet warna dari foto: salin HEX/CSS atau unduh PNG
 - Favicon.ico dan ikon PNG 16 sampai 512 px dalam ZIP
 
+## Versi 6
+- Halaman Bantuan (FAQ) dan Tentang
+
 ## Menjalankan lokal
 `python -m http.server 8000` lalu buka http://localhost:8000
 
