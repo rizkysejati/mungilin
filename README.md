@@ -29,6 +29,9 @@ Website gratis untuk mengecilkan ukuran foto. Semua diproses di peramban; foto t
 - Kompres PDF: halaman dirender ulang jadi gambar (teks tidak bisa dipilih lagi)
 - Watermark teks atau logo: 9 posisi, kepekatan, ukuran, ulang (tile), banyak foto
 
+## Versi 5
+- Pas foto 2x3, 3x4, 4x6 (300 dpi), lembar 4R/A4, latar merah/biru untuk latar polos
+
 ## Menjalankan lokal
 `python -m http.server 8000` lalu buka http://localhost:8000
 

@@ -15,3 +15,5 @@
 | Daftar preset ukuran | `js/resize/halaman.js`, variabel `PRESET` |
 | Daftar file dan ZIP untuk halaman alat | `js/core/alat.js` |
 | Posisi, miring, dan jarak watermark | `js/watermark/halaman.js`, fungsi `tempel` |
+| Ukuran pas foto dan kertas | `js/pasfoto/halaman.js`, `UKURAN` dan `KERTAS` |
+| Warna latar pas foto | `pages/pas-foto.html`, `select id="latar"` |
