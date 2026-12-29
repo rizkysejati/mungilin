@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buat Pas Foto 2x3, 3x4, 4x6 | Mungilin</title>
+  <meta name="description" content="Buat pas foto 2x3, 3x4, 4x6 siap cetak di kertas 4R atau A4, latar merah atau biru. Gratis, di perangkatmu.">
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/ui/tema.js"></script>
+</head>
+<body>
+  <header class="atas">
+    <a class="merek" href="../index.html"><img src="../assets/logo.svg" alt="" width="36" height="36">Mungilin</a>
+    <nav aria-label="Menu utama">
+      <a href="../index.html">Kompres</a>
+      <a href="../index.html#alat">Alat</a>
+      <button type="button" class="tombol-tema" data-tema aria-label="Ganti mode terang atau gelap">◐</button>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <h1>Pas <span>foto</span></h1>
+      <p>2×3, 3×4, 4×6, siap cetak 300 dpi. <strong>File-mu tidak diunggah ke server mana pun.</strong></p>
+    </section>
+    <section id="unggah" class="area-unggah" aria-label="Pilih foto">
+      <label class="tombol besar" for="input-file">Pilih foto</label>
+      <input id="input-file" class="sr-only" type="file" accept="image/*,.heic,.heif">
+      <p class="redup">atau seret ke sini, atau tekan Ctrl+V untuk menempel</p>
+    </section>
+    <section id="kerja" class="kerja" hidden>
+      <div class="panel atur">
+        <label for="ukuran">Ukuran pas foto</label>
+        <select id="ukuran"><option value="2x3">2×3 cm</option><option value="3x4" selected>3×4 cm</option><option value="4x6">4×6 cm</option></select>
+        <label for="zoom">Perbesar: <output id="nilai-zoom">100</output>%</label><input id="zoom" type="range" min="100" max="300" value="100">
+        <label for="latar">Latar belakang</label>
+        <select id="latar"><option value="">Asli</option><option value="#db1514">Merah</option><option value="#0b6fc4">Biru</option></select>
+        <div id="blok-toleransi" hidden>
+          <label for="toleransi">Kepekaan hapus latar: <output id="nilai-toleransi">40</output></label><input id="toleransi" type="range" min="5" max="120" value="40">
+          <p class="catatan">Ganti latar hanya rapi kalau latar aslinya polos dan warnanya beda dari baju dan rambut. Periksa hasilnya sebelum dicetak.</p>
+        </div>
+        <label for="kertas">Lembar cetak</label>
+        <select id="kertas"><option value="4r">4R (10,2×15,2 cm)</option><option value="a4">A4</option></select>
+        <label for="jumlah">Jumlah di lembar (maks <output id="maks">0</output>)</label><input id="jumlah" type="number" min="1" value="8">
+      </div>
+      <div class="panel hasil">
+        <div class="papan"><canvas id="pratinjau" class="pasfoto" tabindex="0" aria-label="Pratinjau pas foto. Geser untuk mengatur posisi, atau pakai tombol panah."></canvas></div>
+        <p class="status">Geser foto untuk mengatur posisi wajah.</p>
+        <div class="aksi">
+          <button type="button" id="unduh-lembar" class="tombol besar">Unduh lembar cetak</button>
+          <button type="button" id="unduh-satu" class="tombol kedua">Unduh 1 foto</button>
+          <label class="tombol kedua" for="input-file">Ganti foto</label>
+        </div>
+        <p class="status">Cetak dengan ukuran asli (100%), jangan “sesuaikan ke halaman”.</p>
+      </div>
+    </section>
+  </main>
+  <footer>Mungilin. Fotomu tetap di perangkatmu. <a href="privasi.html">Privasi</a></footer>
+  <script src="../js/core/util.js"></script>
+  <script src="../js/ui/komponen.js"></script>
+  <script src="../js/core/unggah.js"></script>
+  <script src="../js/kompres/mesin.js"></script>
+  <script src="../js/pasfoto/halaman.js"></script>
+</body>
+</html>

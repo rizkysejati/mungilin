@@ -14,6 +14,7 @@
 - v4: PDF ke foto
 - v4: kompres PDF
 - v4: watermark
+- v5: pas foto
 
 ## Pertama kali saja
 1. Buat repo kosong `mungilin` di GitHub.
