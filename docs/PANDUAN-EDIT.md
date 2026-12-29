@@ -20,3 +20,5 @@
 | Daftar ukuran ikon favicon | `js/favicon/halaman.js`, `DAFTAR` |
 | Pertanyaan di halaman Bantuan | `pages/bantuan.html` (ubah juga blok `application/ld+json` di atasnya) |
 | Daftar alat di pencarian (tambahkan setiap ada alat baru) | `js/ui/cari.js`, `ALAT` |
+| Alamat situs untuk SEO (kalau ganti domain) | `sitemap.xml`, `robots.txt`, tag `canonical` dan `og:` di tiap halaman |
+| Gambar pratinjau saat link dibagikan | `assets/pratinjau.png` (1200×630) |
