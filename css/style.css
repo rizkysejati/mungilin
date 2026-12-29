@@ -132,6 +132,9 @@ dialog h2{margin-top:0}
 .daftar-exif th,.daftar-exif td{text-align:left;padding:5px 0;border-bottom:1px solid var(--garis);vertical-align:top;overflow-wrap:anywhere}
 .daftar-exif th{width:45%;font-weight:600}
 .daftar-exif .awas{margin:0;font-weight:600}
+.pratinjau-kecil{max-width:100%;max-height:40vh;border-radius:8px}
+.daftar-warna{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.daftar-warna button{width:100%;min-height:96px;border-radius:16px;border:1px solid var(--garis);cursor:pointer;font:inherit;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:10px}
 .kotak-potong{position:absolute;box-sizing:border-box;border:2px solid #fff;outline:1px solid var(--aksen);box-shadow:0 0 0 9999px #0008;cursor:move;touch-action:none}
 .kotak-potong i{position:absolute;width:40px;height:40px;border:0 solid var(--c4)}
 .kotak-potong i[data-p=nw]{left:0;top:0;border-width:6px 0 0 6px;cursor:nwse-resize}

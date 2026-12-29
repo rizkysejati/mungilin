@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ambil Palet Warna dari Foto | Mungilin</title>
+  <meta name="description" content="Ambil warna dominan dari foto, salin kode HEX atau unduh paletnya. Gratis, di perangkatmu.">
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/ui/tema.js"></script>
+</head>
+<body>
+  <header class="atas">
+    <a class="merek" href="../index.html"><img src="../assets/logo.svg" alt="" width="36" height="36">Mungilin</a>
+    <nav aria-label="Menu utama">
+      <a href="../index.html">Kompres</a>
+      <a href="../index.html#alat">Alat</a>
+      <button type="button" class="tombol-tema" data-tema aria-label="Ganti mode terang atau gelap">◐</button>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <h1>Palet <span>warna</span></h1>
+      <p>Ambil warna dominan dari fotomu. <strong>File-mu tidak diunggah ke server mana pun.</strong></p>
+    </section>
+    <section id="unggah" class="area-unggah" aria-label="Pilih foto">
+      <label class="tombol besar" for="input-file">Pilih foto</label>
+      <input id="input-file" class="sr-only" type="file" accept="image/*,.heic,.heif">
+      <p class="redup">atau seret ke sini, atau tekan Ctrl+V untuk menempel</p>
+    </section>
+    <section id="kerja" class="kerja" hidden>
+      <div class="panel atur">
+        <label for="jumlah">Jumlah warna: <output id="nilai-jumlah">6</output></label><input id="jumlah" type="range" min="3" max="10" value="6">
+        <button type="button" id="salin-css" class="tombol">Salin sebagai CSS</button>
+        <button type="button" id="unduh" class="tombol kedua">Unduh palet (PNG)</button>
+        <label class="tombol kedua" for="input-file">Ganti foto</label>
+      </div>
+      <div class="panel hasil">
+        <div class="papan"><canvas id="pratinjau" class="pratinjau-kecil" aria-label="Foto yang dipilih" role="img"></canvas></div>
+        <p class="status">Ketuk warna untuk menyalin kodenya.</p>
+        <ul id="daftar" class="daftar-warna"></ul>
+      </div>
+    </section>
+  </main>
+  <footer>Mungilin. Fotomu tetap di perangkatmu. <a href="privasi.html">Privasi</a></footer>
+  <script src="../js/core/util.js"></script>
+  <script src="../js/ui/komponen.js"></script>
+  <script src="../js/core/unggah.js"></script>
+  <script src="../js/kompres/mesin.js"></script>
+  <script src="../js/palet/halaman.js"></script>
+</body>
+</html>
