@@ -27,6 +27,7 @@ Website gratis untuk mengecilkan ukuran foto. Semua diproses di peramban; foto t
 - Foto ke PDF: urutkan, ukuran kertas, margin, tingkat kompresi (pdf-lib, dimuat saat dipakai)
 - PDF ke foto: JPG/PNG, 96-300 dpi, ZIP (PDF.js)
 - Kompres PDF: halaman dirender ulang jadi gambar (teks tidak bisa dipilih lagi)
+- Watermark teks atau logo: 9 posisi, kepekatan, ukuran, ulang (tile), banyak foto
 
 ## Menjalankan lokal
 `python -m http.server 8000` lalu buka http://localhost:8000

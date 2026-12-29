@@ -14,3 +14,4 @@
 | Pilihan rasio potong | `pages/potong.html`, `select id="rasio"` |
 | Daftar preset ukuran | `js/resize/halaman.js`, variabel `PRESET` |
 | Daftar file dan ZIP untuk halaman alat | `js/core/alat.js` |
+| Posisi, miring, dan jarak watermark | `js/watermark/halaman.js`, fungsi `tempel` |

@@ -23,7 +23,7 @@ M.halamanAlat = function (opsi) {
         } catch (e) {
           if (n !== nomor) continue;
           it.status = 'gagal';
-          it.pesan = e.message === 'memori' ? 'Gagal: memori tidak cukup' : e.message === 'isi' ? 'Lengkapi pengaturan dulu' : 'Gagal: foto tidak bisa dibuka';
+          it.pesan = e.message === 'memori' ? 'Gagal: memori tidak cukup' : e.message === 'isi' ? 'Lengkapi pengaturan dulu (tulisan atau logo)' : 'Gagal: foto tidak bisa dibuka';
         }
         gambar(it); ringkas();
       }
