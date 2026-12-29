@@ -20,6 +20,8 @@ var AWAL = [
   'pages/ubah-format.html',
   'pages/ubah-ukuran.html',
   'pages/watermark.html',
+  'pages/gabung-pisah-pdf.html',
+  'js/pdf/gabung.js',
   'css/style.css',
   'js/convert/halaman.js',
   'js/core/alat.js',

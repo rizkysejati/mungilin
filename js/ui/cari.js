@@ -15,6 +15,7 @@
     ['Lihat & hapus EXIF', 'pages/lihat-exif.html', 'metadata lokasi gps kamera'],
     ['Palet warna', 'pages/palet-warna.html', 'hex warna dominan'],
     ['Favicon & ikon', 'pages/favicon.html', 'ico aplikasi logo'],
+    ['Gabung & pisah PDF', 'pages/gabung-pisah-pdf.html', 'gabung merge split pisah halaman dokumen'],
     ['Bantuan', 'pages/bantuan.html', 'faq tanya'],
     ['Tentang', 'pages/tentang.html', 'pembuat lisensi'],
     ['Privasi', 'pages/privasi.html', 'data keamanan']
