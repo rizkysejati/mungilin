@@ -18,3 +18,4 @@
 | Ukuran pas foto dan kertas | `js/pasfoto/halaman.js`, `UKURAN` dan `KERTAS` |
 | Warna latar pas foto | `pages/pas-foto.html`, `select id="latar"` |
 | Daftar ukuran ikon favicon | `js/favicon/halaman.js`, `DAFTAR` |
+| Pertanyaan di halaman Bantuan | `pages/bantuan.html` (ubah juga blok `application/ld+json` di atasnya) |

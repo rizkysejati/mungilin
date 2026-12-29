@@ -98,6 +98,10 @@ a.kartu:hover{transform:translateY(-4px)}
 .teks{max-width:680px}
 footer{text-align:center;color:var(--redup);padding:32px 0;font-size:.9rem}
 .toast{position:fixed;left:16px;right:16px;bottom:16px;margin:auto;max-width:420px;background:var(--teks);color:var(--latar);padding:12px 18px;border-radius:16px;z-index:10;animation:muncul .25s}
+.tanya{border:1px solid var(--garis);border-radius:16px;background:var(--panel);padding:4px 16px;margin-bottom:8px}
+.tanya summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;gap:8px}
+.tanya summary::before{content:"+";color:var(--tautan)}
+.tanya[open] summary::before{content:"–"}
 dialog{border:0;border-radius:24px;padding:24px;max-width:min(400px,100% - 32px);background:var(--panel);color:var(--teks);text-align:center}
 dialog::backdrop{background:#0008}
 dialog h2{margin-top:0}

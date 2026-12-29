@@ -18,6 +18,7 @@
 - v5: lihat dan hapus EXIF
 - v5: palet warna
 - v5: favicon dan ikon aplikasi
+- v6: halaman Bantuan dan Tentang
 
 ## Pertama kali saja
 1. Buat repo kosong `mungilin` di GitHub.
