@@ -4,6 +4,8 @@
   var BAWAAN = { mode: 'target', kualitas: 75, target: 200, format: 'asli', ubah: 'tidak', nilaiUbah: '', latar: '#ffffff', hapusExif: true };
   var atur = M.simpanan.baca(KUNCI, BAWAAN);
   var $ = function (id) { return document.getElementById(id); };
+  var minta = +new URLSearchParams(location.search).get('target');
+  if (minta >= 5 && minta <= 50000) { atur.mode = 'target'; atur.target = Math.round(minta); }
   var MAKS = 50;
   var PARALEL = matchMedia('(pointer: coarse)').matches ? 1 : Math.max(1, Math.min(3, (navigator.hardwareConcurrency || 2) - 1));
   var daftar = [], dipilih = null, nomor = 0, urutId = 0, jeda = null, antre = Promise.resolve(), urlAsli = null, rayakan = false;

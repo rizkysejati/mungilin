@@ -20,6 +20,7 @@
 - v5: favicon dan ikon aplikasi
 - v6: halaman Bantuan dan Tentang
 - v6: pencarian alat Ctrl+K
+- v6: SEO, sitemap, halaman kompres 100/200/500 KB
 
 ## Pertama kali saja
 1. Buat repo kosong `mungilin` di GitHub.
