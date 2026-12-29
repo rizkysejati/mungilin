@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gabung dan Pisah PDF | Mungilin</title>
+  <meta name="description" content="Gabungkan beberapa PDF jadi satu, atau ambil halaman tertentu. Gratis, di perangkatmu.">
+  <link rel="canonical" href="https://mungilin.vercel.app/pages/gabung-pisah-pdf">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mungilin">
+  <meta property="og:title" content="Gabung dan Pisah PDF | Mungilin">
+  <meta property="og:description" content="Gabungkan beberapa PDF jadi satu, atau ambil halaman tertentu. Gratis, di perangkatmu.">
+  <meta property="og:url" content="https://mungilin.vercel.app/pages/gabung-pisah-pdf">
+  <meta property="og:image" content="https://mungilin.vercel.app/assets/pratinjau.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#5B4FE0">
+  <link rel="apple-touch-icon" href="../assets/icon-192.png">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/ui/tema.js"></script>
+</head>
+<body>
+  <header class="atas">
+    <a class="merek" href="../index.html"><img src="../assets/logo.svg" alt="" width="36" height="36">Mungilin</a>
+    <nav aria-label="Menu utama">
+      <a href="../index.html">Kompres</a>
+      <a href="../index.html#alat">Alat</a>
+      <button type="button" class="tombol-tema" data-tema aria-label="Ganti mode terang atau gelap">◐</button>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <h1>Gabung &amp; pisah <span>PDF</span></h1>
+      <p>Satukan berkas, atau ambil halaman yang perlu saja. <strong>File-mu tidak diunggah ke server mana pun.</strong></p>
+    </section>
+    <section id="unggah" class="area-unggah" aria-label="Pilih PDF">
+      <label class="tombol besar" for="input-file">Pilih PDF</label>
+      <input id="input-file" class="sr-only" type="file" accept="application/pdf,.pdf" multiple>
+      <p class="redup">atau seret ke sini, atau tekan Ctrl+V untuk menempel</p>
+    </section>
+    <section id="kerja" class="kerja" hidden>
+      <div class="panel atur">
+        <label for="mode">Mau apa?</label>
+        <select id="mode"><option value="gabung">Gabung beberapa PDF</option><option value="pisah">Ambil atau pisah halaman</option></select>
+        <div id="blok-pisah" hidden>
+          <label for="halaman">Halaman yang diambil</label><input id="halaman" type="text" placeholder="mis. 1-3, 5">
+          <label class="centang"><input id="satuan" type="checkbox"> Tiap halaman jadi PDF sendiri (ZIP)</label>
+        </div>
+        <button type="button" id="buat" class="tombol besar">Buat PDF</button>
+        <label class="tombol kedua" for="input-file">Tambah PDF</label>
+        <button type="button" id="kosongkan" class="tombol kedua">Kosongkan</button>
+      </div>
+      <div class="panel hasil">
+        <p id="status" class="status" role="status"></p>
+        <ol id="daftar" class="daftar-alat"></ol>
+      </div>
+    </section>
+  </main>
+  <footer>Mungilin. Fotomu tetap di perangkatmu. <a href="bantuan.html">Bantuan</a> · <a href="tentang.html">Tentang</a> · <a href="privasi.html">Privasi</a></footer>
+  <script src="../js/core/util.js"></script>
+  <script src="../js/ui/komponen.js"></script>
+  <script src="../js/core/unggah.js"></script>
+  <script src="../js/pdf/gabung.js"></script>
+  <script src="../js/ui/cari.js"></script>
+</body>
+</html>

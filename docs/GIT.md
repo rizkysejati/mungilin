@@ -23,6 +23,7 @@
 - v6: SEO, sitemap, halaman kompres 100/200/500 KB
 - v6: PWA (pasang di HP, offline)
 - v7: target rentang ukuran (minimal dan maksimal)
+- v7: gabung dan pisah PDF
 
 ## Pertama kali saja
 1. Buat repo kosong `mungilin` di GitHub.

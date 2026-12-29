@@ -43,6 +43,7 @@ Website gratis untuk mengecilkan ukuran foto. Semua diproses di peramban; foto t
 
 ## Versi 7
 - Ukuran minimal dan maksimal (mis. 100-200 KB) untuk berkas pendaftaran
+- Gabung beberapa PDF, ambil halaman tertentu, atau pisah per halaman
 
 ## Menjalankan lokal
 `python -m http.server 8000` lalu buka http://localhost:8000
