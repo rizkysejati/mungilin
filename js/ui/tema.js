@@ -12,3 +12,11 @@
     try { localStorage.setItem('mungilin-tema', baru); } catch (err) {}
   });
 })();
+
+// Daftarkan service worker supaya bisa dipasang dan dipakai offline.
+if ('serviceWorker' in navigator) {
+  (function () {
+    var sw = document.currentScript.src.replace(/js\/ui\/tema\.js.*$/, 'sw.js');
+    addEventListener('load', function () { navigator.serviceWorker.register(sw).catch(function () {}); });
+  })();
+}

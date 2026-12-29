@@ -39,6 +39,7 @@ Website gratis untuk mengecilkan ukuran foto. Semua diproses di peramban; foto t
 - Halaman Bantuan (FAQ) dan Tentang
 - Cari alat dengan Ctrl+K atau tombol ⌕
 - SEO: canonical, gambar pratinjau, sitemap.xml, robots.txt, halaman kompres 100/200/500 KB
+- PWA: bisa dipasang dan dipakai offline (HEIC dan PDF setelah pernah dipakai)
 
 ## Menjalankan lokal
 `python -m http.server 8000` lalu buka http://localhost:8000

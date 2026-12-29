@@ -21,6 +21,7 @@
 - v6: halaman Bantuan dan Tentang
 - v6: pencarian alat Ctrl+K
 - v6: SEO, sitemap, halaman kompres 100/200/500 KB
+- v6: PWA (pasang di HP, offline)
 
 ## Pertama kali saja
 1. Buat repo kosong `mungilin` di GitHub.
