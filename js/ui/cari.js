@@ -18,6 +18,7 @@
     ['Gabung & pisah PDF', 'pages/gabung-pisah-pdf.html', 'gabung merge split pisah halaman dokumen'],
     ['Sensor & buram', 'pages/sensor-foto.html', 'sensor blur buram mosaik tutup nik ktp wajah plat'],
     ['Tanda tangan transparan', 'pages/tanda-tangan.html', 'ttd tanda tangan signature png transparan hapus latar kertas'],
+    ['Watermark KTP', 'pages/watermark.html?preset=ktp', 'salinan dokumen identitas kk ijazah'],
     ['Bantuan', 'pages/bantuan.html', 'faq tanya'],
     ['Tentang', 'pages/tentang.html', 'pembuat lisensi'],
     ['Privasi', 'pages/privasi.html', 'data keamanan']

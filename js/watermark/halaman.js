@@ -14,8 +14,19 @@
     return c;
   }
 
+  function tulisan() {
+    if ($('jenis').value === 'teks') return $('teks').value.trim();
+    var k = $('keperluan').value.trim();
+    return k ? 'HANYA UNTUK ' + k.toUpperCase() : '';
+  }
+
+  // Nilai bawaan yang pas untuk salinan dokumen.
+  function presetKtp() {
+    $('ulang').checked = true; $('ukuran').value = 55; $('tembus').value = 45; $('warna').value = '#d61f1f';
+  }
+
   function tempel(x, w, h) {
-    var tanda = $('jenis').value === 'teks' ? ($('teks').value.trim() ? cap($('teks').value.trim(), $('warna').value) : null) : logo;
+    var tanda = $('jenis').value === 'logo' ? logo : (tulisan() ? cap(tulisan(), $('warna').value) : null);
     if (!tanda) throw new Error('isi');
     var tw = w * $('ukuran').value / 100, th = tw * (tanda.height || 1) / (tanda.width || 1);
     if (th > h * 0.9) { tw *= h * 0.9 / th; th = h * 0.9; }
@@ -52,12 +63,15 @@
   var alat = M.halamanAlat({ akhiran: 'watermark', proses: proses });
   function tampil() {
     $('blok-teks').hidden = $('jenis').value !== 'teks';
+    $('blok-ktp').hidden = $('jenis').value !== 'ktp';
     $('blok-logo').hidden = $('jenis').value !== 'logo';
     $('blok-posisi').hidden = $('ulang').checked;
     $('nilai-ukuran').textContent = $('ukuran').value;
     $('nilai-tembus').textContent = $('tembus').value;
   }
-  ['jenis', 'teks', 'warna', 'ukuran', 'tembus', 'ulang', 'posisi'].forEach(function (id) {
+  $('jenis').addEventListener('change', function () { if (this.value === 'ktp') presetKtp(); });
+  if (new URLSearchParams(location.search).get('preset') === 'ktp') { $('jenis').value = 'ktp'; presetKtp(); }
+  ['jenis', 'teks', 'keperluan', 'warna', 'ukuran', 'tembus', 'ulang', 'posisi'].forEach(function (id) {
     $(id).addEventListener('input', function () { tampil(); alat.ulang(); });
   });
   $('logo').onchange = async function () {
