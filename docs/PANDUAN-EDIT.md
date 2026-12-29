@@ -17,3 +17,4 @@
 | Posisi, miring, dan jarak watermark | `js/watermark/halaman.js`, fungsi `tempel` |
 | Ukuran pas foto dan kertas | `js/pasfoto/halaman.js`, `UKURAN` dan `KERTAS` |
 | Warna latar pas foto | `pages/pas-foto.html`, `select id="latar"` |
+| Daftar ukuran ikon favicon | `js/favicon/halaman.js`, `DAFTAR` |

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buat Favicon dan Ikon Aplikasi | Mungilin</title>
+  <meta name="description" content="Buat favicon.ico dan ikon PNG 16 sampai 512 px dari satu gambar. Gratis, di perangkatmu.">
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/ui/tema.js"></script>
+</head>
+<body>
+  <header class="atas">
+    <a class="merek" href="../index.html"><img src="../assets/logo.svg" alt="" width="36" height="36">Mungilin</a>
+    <nav aria-label="Menu utama">
+      <a href="../index.html">Kompres</a>
+      <a href="../index.html#alat">Alat</a>
+      <button type="button" class="tombol-tema" data-tema aria-label="Ganti mode terang atau gelap">◐</button>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <h1>Pembuat <span>favicon</span></h1>
+      <p>Satu gambar jadi favicon dan ikon aplikasi. <strong>File-mu tidak diunggah ke server mana pun.</strong></p>
+    </section>
+    <section id="unggah" class="area-unggah" aria-label="Pilih foto">
+      <label class="tombol besar" for="input-file">Pilih foto</label>
+      <input id="input-file" class="sr-only" type="file" accept="image/*,.heic,.heif">
+      <p class="redup">atau seret ke sini, atau tekan Ctrl+V untuk menempel</p>
+    </section>
+    <section id="kerja" class="kerja" hidden>
+      <div class="panel atur">
+        <label for="mode">Kalau gambar tidak persegi</label>
+        <select id="mode"><option value="potong">Potong bagian tengah</option><option value="muat">Muat utuh</option></select>
+        <label class="centang"><input id="pakai-latar" type="checkbox"> Pakai warna latar</label>
+        <label for="latar">Warna latar</label><input id="latar" type="color" value="#ffffff">
+        <label for="bulat">Sudut membulat: <output id="nilai-bulat">0</output>%</label><input id="bulat" type="range" min="0" max="50" value="0">
+        <label class="tombol kedua" for="input-file">Ganti gambar</label>
+      </div>
+      <div class="panel hasil">
+        <ul id="daftar" class="daftar-ikon"></ul>
+        <div class="aksi"><button type="button" id="unduh" class="tombol besar">Unduh semua (ZIP)</button></div>
+        <label for="kode">Tempel di dalam &lt;head&gt; websitemu</label>
+        <textarea id="kode" rows="4" readonly></textarea>
+      </div>
+    </section>
+  </main>
+  <footer>Mungilin. Fotomu tetap di perangkatmu. <a href="privasi.html">Privasi</a></footer>
+  <script src="../js/core/util.js"></script>
+  <script src="../js/ui/komponen.js"></script>
+  <script src="../js/core/unggah.js"></script>
+  <script src="../js/kompres/mesin.js"></script>
+  <script src="../js/favicon/halaman.js"></script>
+</body>
+</html>
